@@ -46,17 +46,12 @@ export function ExerciseFields({
       aria-label={`Exercise ${index + 1}`}
     >
       <div className={styles.header}>
-        <Field
-          label="Exercise name"
-          hideLabel
-          error={exerciseErrors?.name?.message}
-        >
+        <Field label="Exercise name" error={exerciseErrors?.name?.message}>
           {(controlProps) => (
             <Input
               {...controlProps}
               {...register(`exercises.${index}.name`)}
               type="text"
-              placeholder="Exercise name"
             />
           )}
         </Field>
