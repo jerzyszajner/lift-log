@@ -2,9 +2,6 @@
 
 Strength training tracker. Plan training days (exercises, sets with reps and kg), then log the real results during a workout. Used mostly on a phone, also on desktop. Learning project (React + TypeScript).
 
-Scope, data model and decisions: `notes/HANDOFF.md`. Step by step plan: `notes/PLAN.md`.
-Mockups: screens https://claude.ai/artifact/UhwNDW4xysNdqgVC5e2aDn, states and tokens https://claude.ai/artifact/WjRTMk6LNTxr9AcPGhocTj
-
 ## Stack
 
 Vite, React, TypeScript, Firebase (Auth + Firestore), react-hook-form with zod (`zodResolver`), CSS Modules, Vitest + Testing Library. Icons only from lucide-react. No UI libraries.
@@ -31,8 +28,10 @@ Data fetching: Firestore `onSnapshot` is called only in `services/`, in one `sub
 - Every component lives in its own folder with the same name (`Button/Button.tsx`), together with its `.module.css` and test. Hooks, services, schemas and utils are not components: they stay in their type folders, with the test next to the file.
 - Router in Declarative mode (`BrowserRouter`, `Routes`, `Route`), imported from `react-router`. Protected and public routes are nested layout routes with `<Outlet />`, not wrappers around each route.
 - Imports: external packages first, then project files (`../` before `./`), then `import type`, then styles. No blank lines between imports, the whole block is one group.
-- Folders: `features/<name>/` (auth, days, workout) hold their own components, hooks, services and schemas. `components/` holds only generic parts. Pages stay thin and only compose.
+- Folders: `features/<name>/` (auth, days, workout) hold their own components, hooks, services and schemas. `components/` holds parts used by more than one feature or page (`Button`, `SetRow`, `ExerciseEditor`). Pages stay thin and only compose.
 - Types come from zod schemas (`z.infer`), not written twice.
+- Props stay short. Logic for an event sits above `return` in a named handler (`handleAddSet`). A prop gets the handler, or a one-line arrow that calls one (`onRemove={() => handleRemoveSet(index)}`). Building new data (`map`, `filter`, spread) never happens inside a prop. Rendering a list with `map` in JSX is fine.
+- Helpers in `utils/` folders are pure functions with a test. App rules (what goes into the plan or the log, how a workout starts: `applyToPlan`, `createWorkout`) go to `features/<name>/utils/` even with one use. This is not the abstraction that Simplicity forbids. Generic helpers that know nothing about days or workouts (`removeAt`) go to `src/utils/`. A handler that only builds data for `onChange` from props and helpers stays in its component (`handleAddSet`). Pages hold no helpers.
 - The auth hook `useAuth` lives in its own file, separate from the provider. No `eslint-disable` comments to work around structure.
 
 ## Data
@@ -50,7 +49,7 @@ Data fetching: Firestore `onSnapshot` is called only in `services/`, in one `sub
 - A `Field` component (label, control, error) builds `id`, `aria-invalid`, `aria-describedby` and `role="alert"` once, with `useId()`. Do not repeat these by hand per field.
 - Validation runs on submit (default react-hook-form mode), then live. Not `onBlur`.
 - A field error shows right under its field (`Field` renders it) and the field gets a red border. An error that belongs to no single field (wrong email or password at login) shows as one message above the submit button. Login never says which of email or password was wrong. Messages are our own text, mapped from the error code (`getAuthErrorMessage`).
-- Reps and kg are `type="text"` with `inputMode="numeric"` (digits only). A decimal kg value (for example 12.5) comes only from the `+` and `-` buttons, see `notes/LIMITATIONS.md`. Not `type="number"`, no wheel picker.
+- Reps and kg are `type="text"` with `inputMode="numeric"` (digits only). A decimal kg value (for example 12.5) comes only from the `+` and `-` buttons. Not `type="number"`, no wheel picker.
 - Focus selects the whole value. An empty field becomes `0` (no restoring of the previous value, no local text state). Zod checks the ranges.
 - Kg buttons use `getNextWeight(current, direction)` (pure function in `utils/`, tested): below 10 kg step 1, from 10 kg up step 2.5, going down from 10 kg gives 9.
 - Buttons have general labels ("Increase weight"). Set inputs have `aria-label` ("Reps, set 1").
@@ -59,7 +58,6 @@ Data fetching: Firestore `onSnapshot` is called only in `services/`, in one `sub
 ## Simplicity
 
 - Smallest solution that matches the mockup and the plan. No abstraction before the second use. No features outside version 1.
-- New ideas go to `notes/PARKING.md`, not into the code.
 - One rule at a time. No alternatives we are not choosing.
 - No `letter-spacing` in any style, even if a mockup has it.
 
@@ -75,11 +73,8 @@ Data fetching: Firestore `onSnapshot` is called only in `services/`, in one `sub
 - Done per component, right after its styles, as its own commit, not at the end. Attributes that `Field` builds belong to `Field` itself.
 - Native HTML first. Add `aria` only where something is missing (names for icon buttons, `aria-pressed` on toggles, `role="alert"` on errors).
 
-## Workflow
+## Maintaining this file
 
-- Progress and next steps live in `notes/PLAN.md`. Work on one step at a time. The "Done when" line decides when a step is closed.
-- When I confirm something works (browser test or commit done), tick the matching checkbox in `notes/PLAN.md` and update the next-step line at the top of the file at the end of the session. Never tick based on `tsc` alone.
-- Always use Context7 for library/API documentation, setup and configuration, without me asking. Use the library version from `package.json`.
 - Keep this file under 200 lines (Anthropic docs). Add only what cannot be learned from the code or had to be corrected twice. Before adding a rule, check it does not repeat or contradict an existing one. A rule with no exceptions becomes a hook or a lint rule.
 
 ## Styling
