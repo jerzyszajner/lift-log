@@ -39,6 +39,12 @@
   border-color: var(--color-danger);
 }
 
+.dangerSecondary {
+  color: var(--color-danger);
+  background: var(--color-danger-soft);
+  border-color: var(--color-danger-border);
+}
+
 .button:disabled {
   opacity: 1;
   color: var(--color-disabled-text);
@@ -64,6 +70,10 @@
   border-color: var(--color-danger-solid-pressed);
 }
 
+.dangerSecondary:not(:disabled):active {
+  background: var(--color-danger-pressed);
+}
+
 @media (hover: hover) {
   .primary:not(:disabled):hover:not(:active) {
     background: var(--color-accent-hover);
@@ -81,5 +91,9 @@
   .danger:not(:disabled):hover:not(:active) {
     background: var(--color-danger-solid-hover);
     border-color: var(--color-danger-solid-hover);
+  }
+
+  .dangerSecondary:not(:disabled):hover:not(:active) {
+    background: var(--color-danger-hover);
   }
 }

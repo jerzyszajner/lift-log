@@ -2,7 +2,8 @@ import type { ComponentProps } from "react";
 import styles from "./Button.module.css";
 
 type ButtonProps = ComponentProps<"button"> & {
-  variant?: "primary" | "secondary" | "addNeutral" | "danger";
+  variant?:
+    "primary" | "secondary" | "addNeutral" | "danger" | "dangerSecondary";
 };
 
 export function Button({
