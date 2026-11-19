@@ -74,15 +74,7 @@ export function EditDayPage() {
         <ScreenHeader
           title="Edit day"
           back={<BackLink to="/" label="Days" onClick={handleBack} />}
-        >
-          <button
-            className={styles.delete}
-            type="button"
-            onClick={() => setConfirmStep("deleting")}
-          >
-            Delete day
-          </button>
-        </ScreenHeader>
+        />
       </div>
       <DayForm
         onSubmit={handleSubmit}
@@ -104,7 +96,15 @@ export function EditDayPage() {
           ) : undefined
         }
         defaultValues={{ name: day.name, weekday: day.weekday }}
-      />
+      >
+        <button
+          className={styles.delete}
+          type="button"
+          onClick={() => setConfirmStep("deleting")}
+        >
+          Delete day
+        </button>
+      </DayForm>
     </div>
   );
 }
