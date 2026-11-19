@@ -103,11 +103,7 @@ export function EditDayPage() {
             />
           ) : undefined
         }
-        defaultValues={{
-          name: day.name,
-          weekday: day.weekday,
-          exercises: day.exercises,
-        }}
+        defaultValues={{ name: day.name, weekday: day.weekday }}
       />
     </div>
   );

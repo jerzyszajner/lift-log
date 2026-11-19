@@ -1,16 +1,12 @@
 import { describe, expect, test } from "vitest";
-import { dayFormSchema } from "./daysSchemas";
+import { dayExerciseSchema, dayFormSchema } from "./daysSchemas";
 
-const validDay = { name: "Legs", weekday: 1, exercises: [] };
+const validDay = { name: "Legs", weekday: 1 };
 const validExercise = { name: "Squat", sets: [{ reps: 8, weight: 60 }] };
 
 describe("dayFormSchema", () => {
-  test("accepts a name, a weekday and exercises", () => {
-    const day = {
-      name: "Chest and biceps",
-      weekday: 1,
-      exercises: [validExercise],
-    };
+  test("accepts a name and a weekday", () => {
+    const day = { name: "Chest and biceps", weekday: 1 };
 
     expect(dayFormSchema.parse(day)).toEqual(day);
   });
@@ -58,60 +54,38 @@ describe("dayFormSchema", () => {
   });
 
   test("rejects a missing weekday", () => {
-    expect(
-      dayFormSchema.safeParse({ name: "Legs", exercises: [] }).success,
-    ).toBe(false);
+    expect(dayFormSchema.safeParse({ name: "Legs" }).success).toBe(false);
   });
+});
 
-  test("rejects missing exercises", () => {
-    expect(dayFormSchema.safeParse({ name: "Legs", weekday: 1 }).success).toBe(
-      false,
-    );
-  });
-
+describe("dayExerciseSchema", () => {
   test("trims spaces around an exercise name", () => {
-    const day = {
-      ...validDay,
-      exercises: [{ ...validExercise, name: "  Squat  " }],
-    };
+    const exercise = { ...validExercise, name: "  Squat  " };
 
-    expect(dayFormSchema.parse(day).exercises[0].name).toBe("Squat");
+    expect(dayExerciseSchema.parse(exercise).name).toBe("Squat");
   });
 
   test("rejects an exercise name with only spaces", () => {
-    const day = {
-      ...validDay,
-      exercises: [{ ...validExercise, name: "   " }],
-    };
-    const result = dayFormSchema.safeParse(day);
+    const result = dayExerciseSchema.safeParse({
+      ...validExercise,
+      name: "   ",
+    });
 
     expect(result.success).toBe(false);
-    expect(result.error?.issues[0].path).toEqual(["exercises", 0, "name"]);
+    expect(result.error?.issues[0].path).toEqual(["name"]);
     expect(result.error?.issues[0].message).toBe("Enter an exercise name");
   });
 
   test("reports a set error at the path of the field", () => {
-    const day = {
-      ...validDay,
-      exercises: [
-        {
-          name: "Squat",
-          sets: [
-            { reps: 8, weight: 60 },
-            { reps: 0, weight: 60 },
-          ],
-        },
+    const result = dayExerciseSchema.safeParse({
+      name: "Squat",
+      sets: [
+        { reps: 8, weight: 60 },
+        { reps: 0, weight: 60 },
       ],
-    };
-    const result = dayFormSchema.safeParse(day);
+    });
 
     expect(result.success).toBe(false);
-    expect(result.error?.issues[0].path).toEqual([
-      "exercises",
-      0,
-      "sets",
-      1,
-      "reps",
-    ]);
+    expect(result.error?.issues[0].path).toEqual(["sets", 1, "reps"]);
   });
 });

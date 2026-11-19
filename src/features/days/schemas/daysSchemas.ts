@@ -37,7 +37,6 @@ export const dayFormSchema = z.object({
     .int("Weekday must be a whole number")
     .min(1, "Weekday must be 1 or more")
     .max(7, "Weekday must be 7 or less"),
-  exercises: z.array(dayExerciseSchema),
 });
 
 export type DayFormValues = z.infer<typeof dayFormSchema>;

@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
-import { Controller, useFieldArray, useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "../../../../components/Button/Button";
 import { ErrorMessage } from "../../../../components/ErrorMessage/ErrorMessage";
 import { Field } from "../../../../components/Field/Field";
 import { Input } from "../../../../components/Input/Input";
-import { dayFormSchema, defaultSet } from "../../schemas/daysSchemas";
-import { ExerciseFields } from "../ExerciseFields/ExerciseFields";
+import { dayFormSchema } from "../../schemas/daysSchemas";
 import { WeekdayPicker } from "../WeekdayPicker/WeekdayPicker";
 import type { ReactNode } from "react";
 import type { DayFormValues } from "../../schemas/daysSchemas";
@@ -19,8 +18,6 @@ type DayFormProps = {
   onDirtyChange?: (isDirty: boolean) => void;
 };
 
-const emptyExercise = { name: "", sets: [defaultSet] };
-
 export function DayForm({
   onSubmit,
   defaultValues,
@@ -28,9 +25,6 @@ export function DayForm({
   onDirtyChange,
 }: DayFormProps) {
   const [submitError, setSubmitError] = useState("");
-  const exercises = defaultValues?.exercises.length
-    ? defaultValues.exercises
-    : [emptyExercise];
   const {
     register,
     control,
@@ -38,16 +32,12 @@ export function DayForm({
     formState: { errors, isSubmitting, isDirty },
   } = useForm<DayFormValues>({
     resolver: zodResolver(dayFormSchema),
-    defaultValues: { name: "", weekday: 1, ...defaultValues, exercises },
+    defaultValues: { name: "", weekday: 1, ...defaultValues },
   });
 
   useEffect(() => {
     onDirtyChange?.(isDirty);
   }, [isDirty, onDirtyChange]);
-  const { fields, insert, remove } = useFieldArray({
-    control,
-    name: "exercises",
-  });
 
   async function submit(values: DayFormValues) {
     setSubmitError("");
@@ -74,17 +64,6 @@ export function DayForm({
             <WeekdayPicker value={field.value} onChange={field.onChange} />
           )}
         />
-        {fields.map((field, index) => (
-          <ExerciseFields
-            key={field.id}
-            index={index}
-            control={control}
-            register={register}
-            errors={errors}
-            onInsertBelow={() => insert(index + 1, emptyExercise)}
-            onRemove={fields.length > 1 ? () => remove(index) : undefined}
-          />
-        ))}
       </div>
       <div className={styles.actions}>
         {confirmBar ?? (
