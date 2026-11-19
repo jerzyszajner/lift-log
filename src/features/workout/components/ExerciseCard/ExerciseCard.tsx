@@ -56,7 +56,7 @@ export function ExerciseCard({
   }
 
   return (
-    <div className={styles.card}>
+    <div className={styles.card} role="group" aria-label={`Exercise ${number}`}>
       <div className={styles.header}>
         {showEditor ? (
           <Field label="Exercise name" error={nameError}>

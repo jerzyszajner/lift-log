@@ -53,6 +53,12 @@ describe("ExerciseCard", () => {
     expect(screen.getByRole("textbox", { name: "Exercise name" })).toBeTruthy();
   });
 
+  test("names the card group by its number", () => {
+    render(<CardWithState />);
+
+    expect(screen.getByRole("group", { name: "Exercise 1" })).toBeTruthy();
+  });
+
   test("keeps a done set done after editing", async () => {
     render(<CardWithState />);
     const toggle = screen.getByRole("button", { name: "Edit exercise 1" });
