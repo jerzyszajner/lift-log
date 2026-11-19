@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { BackLink } from "../../components/BackLink/BackLink";
+import { Button } from "../../components/Button/Button";
 import { ConfirmBar } from "../../components/ConfirmBar/ConfirmBar";
 import { ErrorMessage } from "../../components/ErrorMessage/ErrorMessage";
 import { ScreenHeader } from "../../components/ScreenHeader/ScreenHeader";
@@ -97,13 +98,12 @@ export function EditDayPage() {
         }
         defaultValues={{ name: day.name, weekday: day.weekday }}
       >
-        <button
-          className={styles.delete}
-          type="button"
+        <Button
+          variant="dangerSecondary"
           onClick={() => setConfirmStep("deleting")}
         >
           Delete day
-        </button>
+        </Button>
       </DayForm>
     </div>
   );

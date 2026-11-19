@@ -66,11 +66,11 @@ export function DayForm({
             <WeekdayPicker value={field.value} onChange={field.onChange} />
           )}
         />
-        {children}
       </div>
       <div className={styles.actions}>
         {confirmBar ?? (
           <>
+            {children}
             {submitError && (
               <ErrorMessage role="alert">{submitError}</ErrorMessage>
             )}
