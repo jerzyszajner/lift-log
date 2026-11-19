@@ -91,6 +91,20 @@ describe("ExerciseCard", () => {
     expect(screen.getByRole("textbox", { name: "Exercise name" })).toBeTruthy();
   });
 
+  test("keeps a done set locked while editing", async () => {
+    render(<CardWithState />);
+
+    await userEvent.click(
+      screen.getByRole("checkbox", { name: "Done, set 1" }),
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "Edit exercise 1" }),
+    );
+
+    expect(screen.queryByRole("textbox", { name: "Weight, set 1" })).toBeNull();
+    expect(screen.getByText("50 kg × 10")).toBeTruthy();
+  });
+
   test("names the card group by its number", () => {
     render(<CardWithState />);
 

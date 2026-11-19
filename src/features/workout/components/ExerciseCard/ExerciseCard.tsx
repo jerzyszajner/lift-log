@@ -103,8 +103,8 @@ export function ExerciseCard({
           setNumber={index + 1}
           reps={set.reps}
           weight={set.weight}
-          done={!isEditing && set.done}
-          locked={!isEditing}
+          done={set.done}
+          locked={!isEditing || set.done}
           error={isEditing ? setErrors?.[index] : undefined}
           onRepsChange={(reps) => handleSetChange(index, { reps })}
           onWeightChange={(weight) => handleSetChange(index, { weight })}
