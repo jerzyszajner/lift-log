@@ -74,6 +74,7 @@ export function ExerciseCard({
         )}
         {showEditor && onRemove && (
           <button
+            className={styles.iconButton}
             type="button"
             aria-label={`Remove exercise ${number}`}
             onClick={onRemove}
@@ -82,7 +83,7 @@ export function ExerciseCard({
           </button>
         )}
         <button
-          className={styles.lock}
+          className={styles.iconButton}
           type="button"
           aria-label={`Edit exercise ${number}`}
           aria-pressed={showEditor}

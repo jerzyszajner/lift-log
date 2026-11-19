@@ -10,9 +10,17 @@
 
 .header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: var(--spacing-3);
+}
+
+.header:has(input) {
+  align-items: flex-start;
+}
+
+.header > :first-child {
+  flex: 1;
+  min-width: 0;
 }
 
 .title {
@@ -20,7 +28,7 @@
   font-weight: 700;
 }
 
-.lock {
+.iconButton {
   display: flex;
   flex-shrink: 0;
   align-items: center;
@@ -34,12 +42,12 @@
   transition: background 0.15s;
 }
 
-.lock:active {
+.iconButton:active {
   background: var(--color-pressed);
 }
 
 @media (hover: hover) {
-  .lock:hover:not(:active) {
+  .iconButton:hover:not(:active) {
     background: var(--color-hover);
   }
 }
