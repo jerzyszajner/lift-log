@@ -27,4 +27,16 @@ describe("getPlanExercises", () => {
       { name: "Curls", sets: [{ reps: 12, weight: 10 }] },
     ]);
   });
+
+  test("trims spaces around a name", () => {
+    const workout: WorkoutExercise[] = [
+      {
+        id: "1",
+        name: "  Squat ",
+        sets: [{ reps: 5, weight: 100, done: false }],
+      },
+    ];
+
+    expect(getPlanExercises(workout)[0].name).toBe("Squat");
+  });
 });

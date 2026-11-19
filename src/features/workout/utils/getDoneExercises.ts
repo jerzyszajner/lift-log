@@ -4,7 +4,7 @@ import type { WorkoutExercise } from "../schemas/workoutSchemas";
 export function getDoneExercises(workout: WorkoutExercise[]): DayExercise[] {
   return workout
     .map((exercise) => ({
-      name: exercise.name,
+      name: exercise.name.trim(),
       sets: exercise.sets
         .filter((set) => set.done)
         .map(({ reps, weight }) => ({ reps, weight })),

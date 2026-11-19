@@ -3,7 +3,7 @@ import type { WorkoutExercise } from "../schemas/workoutSchemas";
 
 export function getPlanExercises(workout: WorkoutExercise[]): DayExercise[] {
   return workout.map((exercise) => ({
-    name: exercise.name,
+    name: exercise.name.trim(),
     sets: exercise.sets.map(({ reps, weight }) => ({ reps, weight })),
   }));
 }
