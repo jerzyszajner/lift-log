@@ -10,30 +10,7 @@
   padding: var(--spacing-5) var(--spacing-5) 0;
 }
 
-.delete {
-  width: 100%;
-  min-height: var(--control-height);
-  margin-top: var(--spacing-7);
-  padding: 0 var(--spacing-4);
-  font-weight: 600;
-  color: var(--color-danger);
-  background: transparent;
-  border: 0;
-  border-radius: var(--radius-md);
-  transition: background 0.15s;
-}
-
-.delete:active {
-  background: var(--color-danger-pressed);
-}
-
 .message {
   margin-top: var(--spacing-3);
   color: var(--color-text-secondary);
-}
-
-@media (hover: hover) {
-  .delete:hover:not(:active) {
-    background: var(--color-danger-hover);
-  }
 }
