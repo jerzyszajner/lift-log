@@ -58,20 +58,7 @@ export function ExerciseCard({
   return (
     <div className={styles.card} role="group" aria-label={`Exercise ${number}`}>
       <div className={styles.header}>
-        {showEditor ? (
-          <Field label="Exercise name" error={nameError}>
-            {(controlProps) => (
-              <Input
-                {...controlProps}
-                type="text"
-                value={name}
-                onChange={(e) => handleNameChange(e.target.value)}
-              />
-            )}
-          </Field>
-        ) : (
-          <h2 className={styles.title}>{name}</h2>
-        )}
+        {!showEditor && <h2 className={styles.title}>{name}</h2>}
         {showEditor && onRemove && (
           <button
             className={styles.iconButton}
@@ -92,6 +79,18 @@ export function ExerciseCard({
           {showEditor ? <Check /> : <Pencil />}
         </button>
       </div>
+      {showEditor && (
+        <Field label="Exercise name" error={nameError}>
+          {(controlProps) => (
+            <Input
+              {...controlProps}
+              type="text"
+              value={name}
+              onChange={(e) => handleNameChange(e.target.value)}
+            />
+          )}
+        </Field>
+      )}
       {showEditor && <SetRowLabels />}
       {sets.map((set, index) => (
         <SetRow
