@@ -8,6 +8,7 @@ import { ErrorMessage } from "../../../../components/ErrorMessage/ErrorMessage";
 import { ScreenHeader } from "../../../../components/ScreenHeader/ScreenHeader";
 import { formatDate } from "../../../../utils/formatDate";
 import { formatShortDate } from "../../../../utils/formatShortDate";
+import { insertAt } from "../../../../utils/insertAt";
 import { removeAt } from "../../../../utils/removeAt";
 import { updateAt } from "../../../../utils/updateAt";
 import { useAuth } from "../../../auth/hooks/useAuth";
@@ -65,7 +66,7 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
 
   function handleInsertBelow(index: number) {
     changeExercises((current) =>
-      current.toSpliced(index + 1, 0, createWorkoutExercise()),
+      insertAt(current, index + 1, createWorkoutExercise()),
     );
   }
 
