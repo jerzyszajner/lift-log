@@ -9,6 +9,7 @@ import { ScreenHeader } from "../../../../components/ScreenHeader/ScreenHeader";
 import { formatDate } from "../../../../utils/formatDate";
 import { formatShortDate } from "../../../../utils/formatShortDate";
 import { removeAt } from "../../../../utils/removeAt";
+import { updateAt } from "../../../../utils/updateAt";
 import { useAuth } from "../../../auth/hooks/useAuth";
 import { updateExercises } from "../../../days/services/daysService";
 import { finishWorkout } from "../../services/workoutService";
@@ -47,27 +48,29 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
   const [step, setStep] = useState<WorkoutStep>("working");
   const [error, setError] = useState("");
   const [showErrors, setShowErrors] = useState(false);
+  const [isDirty, setIsDirty] = useState(false);
 
-  function updateExercise(index: number, updated: WorkoutExercise) {
+  function changeExercises(
+    change: (current: WorkoutExercise[]) => WorkoutExercise[],
+  ) {
     if (step === "saving") return;
     setStep("working");
-    setExercises((current) =>
-      current.map((exercise, i) => (i === index ? updated : exercise)),
-    );
+    setIsDirty(true);
+    setExercises(change);
+  }
+
+  function updateExercise(index: number, updated: WorkoutExercise) {
+    changeExercises((current) => updateAt(current, index, updated));
   }
 
   function handleInsertBelow(index: number) {
-    if (step === "saving") return;
-    setStep("working");
-    setExercises((current) =>
+    changeExercises((current) =>
       current.toSpliced(index + 1, 0, createWorkoutExercise()),
     );
   }
 
   function handleRemove(index: number) {
-    if (step === "saving") return;
-    setStep("working");
-    setExercises((current) => removeAt(current, index));
+    changeExercises((current) => removeAt(current, index));
   }
 
   const canRemoveExercise = exercises.length > 1;
@@ -133,7 +136,7 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
   }
 
   function handleBack(event: MouseEvent<HTMLAnchorElement>) {
-    if (doneCount === 0 || step === "saving") return;
+    if (!isDirty || step === "saving") return;
     event.preventDefault();
     setStep("leaving");
   }

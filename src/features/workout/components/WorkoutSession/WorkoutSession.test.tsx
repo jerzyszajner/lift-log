@@ -107,6 +107,22 @@ describe("WorkoutSession", () => {
     expect(finishWorkout).not.toHaveBeenCalled();
   });
 
+  test("asks before leaving after a change", async () => {
+    render(
+      <MemoryRouter>
+        <WorkoutSession day={day} />
+      </MemoryRouter>,
+    );
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Edit exercise 1" }),
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Add set" }));
+    await userEvent.click(screen.getByRole("link", { name: "Days" }));
+
+    expect(screen.getByText("Leave without saving?")).toBeTruthy();
+  });
+
   test("does not save an exercise without a name", async () => {
     render(
       <MemoryRouter>
