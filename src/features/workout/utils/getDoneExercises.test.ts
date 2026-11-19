@@ -6,6 +6,7 @@ describe("getDoneExercises", () => {
   test("keeps only done sets without the done field", () => {
     const workout: WorkoutExercise[] = [
       {
+        id: "1",
         name: "Bench press",
         sets: [
           { reps: 10, weight: 60, done: true },
@@ -21,8 +22,12 @@ describe("getDoneExercises", () => {
 
   test("skips an exercise with no done sets", () => {
     const workout: WorkoutExercise[] = [
-      { name: "Bench press", sets: [{ reps: 10, weight: 60, done: true }] },
-      { name: "Curls", sets: [{ reps: 12, weight: 10, done: false }] },
+      {
+        id: "1",
+        name: "Bench press",
+        sets: [{ reps: 10, weight: 60, done: true }],
+      },
+      { id: "2", name: "Curls", sets: [{ reps: 12, weight: 10, done: false }] },
     ];
 
     expect(getDoneExercises(workout)).toEqual([

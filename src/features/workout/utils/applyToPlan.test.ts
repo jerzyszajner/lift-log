@@ -16,6 +16,7 @@ describe("applyToPlan", () => {
   test("changes only the done sets", () => {
     const workout = [
       {
+        id: "1",
         name: "Bench press",
         sets: [
           { reps: 10, weight: 62.5, done: true },
@@ -33,6 +34,7 @@ describe("applyToPlan", () => {
   test("appends a done extra set and skips an undone one", () => {
     const workout = [
       {
+        id: "1",
         name: "Bench press",
         sets: [
           { reps: 10, weight: 60, done: true },
@@ -53,6 +55,7 @@ describe("applyToPlan", () => {
   test("keeps the plan length when the last set is skipped", () => {
     const workout = [
       {
+        id: "1",
         name: "Bench press",
         sets: [
           { reps: 10, weight: 60, done: true },
@@ -67,6 +70,7 @@ describe("applyToPlan", () => {
   test("does not change the plan", () => {
     const workout = [
       {
+        id: "1",
         name: "Bench press",
         sets: [
           { reps: 12, weight: 70, done: true },

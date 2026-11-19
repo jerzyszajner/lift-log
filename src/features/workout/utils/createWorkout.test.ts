@@ -16,6 +16,7 @@ describe("createWorkout", () => {
   test("marks every set as not done and keeps the plan values", () => {
     expect(createWorkout(plan)).toEqual([
       {
+        id: expect.any(String),
         name: "Bench press",
         sets: [
           { reps: 10, weight: 60, done: false },
@@ -23,6 +24,11 @@ describe("createWorkout", () => {
         ],
       },
     ]);
+  });
+
+  test("gives every exercise its own id", () => {
+    const [first, second] = createWorkout([plan[0], plan[0]]);
+    expect(first.id).not.toBe(second.id);
   });
 
   test("does not change the plan", () => {

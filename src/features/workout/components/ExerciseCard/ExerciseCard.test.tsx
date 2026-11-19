@@ -4,6 +4,7 @@ import { describe, expect, test, vi } from "vitest";
 import { ExerciseCard } from "./ExerciseCard";
 
 const exercise = {
+  id: "1",
   name: "Bench press",
   sets: [{ reps: 10, weight: 50, done: false }],
 };

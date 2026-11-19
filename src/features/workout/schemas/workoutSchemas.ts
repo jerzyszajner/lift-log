@@ -11,6 +11,7 @@ export const workoutSetSchema = setEntrySchema.extend({
 export type WorkoutSet = z.infer<typeof workoutSetSchema>;
 
 export const workoutExerciseSchema = dayExerciseSchema.extend({
+  id: z.string(),
   sets: z.array(workoutSetSchema),
 });
 
