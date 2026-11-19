@@ -144,6 +144,7 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
             onChange={(updated) => updateExercise(index, updated)}
             onInsertBelow={() => handleInsertBelow(index)}
             onRemove={canRemoveExercise ? () => handleRemove(index) : undefined}
+            defaultEditing={exercise.name === ""}
           />
         ))}
       </div>

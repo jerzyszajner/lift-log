@@ -39,6 +39,20 @@ describe("ExerciseCard", () => {
     expect(screen.queryByRole("checkbox")).toBeNull();
   });
 
+  test("starts in editing when defaultEditing is set", () => {
+    render(
+      <ExerciseCard
+        number={1}
+        exercise={exercise}
+        onChange={() => {}}
+        onInsertBelow={() => {}}
+        defaultEditing
+      />,
+    );
+
+    expect(screen.getByRole("textbox", { name: "Exercise name" })).toBeTruthy();
+  });
+
   test("keeps a done set done after editing", async () => {
     render(<CardWithState />);
     const toggle = screen.getByRole("button", { name: "Edit exercise 1" });

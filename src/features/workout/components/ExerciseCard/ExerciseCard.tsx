@@ -17,6 +17,7 @@ type ExerciseCardProps = {
   onChange: (exercise: WorkoutExercise) => void;
   onInsertBelow: () => void;
   onRemove?: () => void;
+  defaultEditing?: boolean;
 };
 
 export function ExerciseCard({
@@ -25,8 +26,9 @@ export function ExerciseCard({
   onChange,
   onInsertBelow,
   onRemove,
+  defaultEditing = false,
 }: ExerciseCardProps) {
-  const [isEditing, setIsEditing] = useState(false);
+  const [isEditing, setIsEditing] = useState(defaultEditing);
   const { name, sets } = exercise;
 
   function handleNameChange(nextName: string) {
