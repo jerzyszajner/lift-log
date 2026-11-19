@@ -14,13 +14,8 @@
   gap: var(--spacing-3);
 }
 
-.header:has(input) {
-  align-items: flex-start;
-}
-
-.header > :first-child {
-  flex: 1;
-  min-width: 0;
+.header > :last-child {
+  margin-left: auto;
 }
 
 .title {
