@@ -20,8 +20,8 @@ export function NewDayPage() {
     if (!user) {
       throw new Error("Cannot add a day without a signed in user");
     }
-    await addDay(user.uid, values);
-    navigate("/");
+    const dayRef = await addDay(user.uid, values);
+    navigate(`/workout/${dayRef.id}`);
   }
 
   function handleBack(event: MouseEvent<HTMLAnchorElement>) {
