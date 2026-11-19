@@ -10,6 +10,7 @@ import { formatDate } from "../../../../utils/formatDate";
 import { formatShortDate } from "../../../../utils/formatShortDate";
 import { removeAt } from "../../../../utils/removeAt";
 import { useAuth } from "../../../auth/hooks/useAuth";
+import { updateExercises } from "../../../days/services/daysService";
 import { finishWorkout } from "../../services/workoutService";
 import { createWorkout } from "../../utils/createWorkout";
 import { createWorkoutExercise } from "../../utils/createWorkoutExercise";
@@ -99,9 +100,29 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
     }
   }
 
-  function handleFinish() {
+  async function savePlan() {
+    setStep("saving");
+    setError("");
+    try {
+      if (!user) {
+        throw new Error("Cannot save a plan without a signed in user");
+      }
+      await updateExercises(user.uid, day.id, getPlanExercises(exercises));
+      navigate("/");
+    } catch (err) {
+      console.error(err);
+      setError("Could not save the plan. Try again.");
+      setStep("working");
+    }
+  }
+
+  function handleSave() {
     if (getExerciseErrors(exercises)) {
       setShowErrors(true);
+      return;
+    }
+    if (doneCount === 0) {
+      savePlan();
       return;
     }
     if (doneCount < allSets.length) {
@@ -161,11 +182,8 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
         {(step === "working" || step === "saving") && (
           <>
             {error && <ErrorMessage role="alert">{error}</ErrorMessage>}
-            <Button
-              disabled={doneCount === 0 || step === "saving"}
-              onClick={handleFinish}
-            >
-              Finish workout
+            <Button disabled={step === "saving"} onClick={handleSave}>
+              {doneCount === 0 ? "Save plan" : "Finish workout"}
             </Button>
           </>
         )}

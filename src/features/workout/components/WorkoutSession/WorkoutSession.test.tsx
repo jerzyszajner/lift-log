@@ -3,12 +3,16 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { useAuth } from "../../../auth/hooks/useAuth";
+import { updateExercises } from "../../../days/services/daysService";
 import { finishWorkout } from "../../services/workoutService";
 import { WorkoutSession } from "./WorkoutSession";
 import type { User } from "firebase/auth";
 import type { Day } from "../../../days/schemas/daysSchemas";
 
 vi.mock("../../../auth/hooks/useAuth");
+vi.mock("../../../days/services/daysService", () => ({
+  updateExercises: vi.fn(),
+}));
 vi.mock("../../services/workoutService", () => ({ finishWorkout: vi.fn() }));
 
 const day: Day = {
@@ -83,6 +87,24 @@ describe("WorkoutSession", () => {
       ],
     );
     expect(await screen.findByText("Workout finished")).toBeTruthy();
+  });
+
+  test("saves only the plan when no set is done", async () => {
+    vi.mocked(updateExercises).mockResolvedValue(undefined);
+    render(
+      <MemoryRouter>
+        <WorkoutSession day={day} />
+      </MemoryRouter>,
+    );
+
+    await userEvent.click(screen.getByRole("button", { name: "Save plan" }));
+
+    expect(updateExercises).toHaveBeenCalledWith(
+      "abc123",
+      "day1",
+      day.exercises,
+    );
+    expect(finishWorkout).not.toHaveBeenCalled();
   });
 
   test("does not save an exercise without a name", async () => {
