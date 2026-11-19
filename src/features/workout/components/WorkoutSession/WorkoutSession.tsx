@@ -120,7 +120,7 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
       <div className={styles.content}>
         {exercises.map((exercise, index) => (
           <ExerciseCard
-            key={index}
+            key={exercise.id}
             exercise={exercise}
             onChange={(updated) => updateExercise(index, updated)}
           />
