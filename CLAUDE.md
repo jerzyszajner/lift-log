@@ -28,10 +28,10 @@ Data fetching: Firestore `onSnapshot` is called only in `services/`, in one `sub
 - Every component lives in its own folder with the same name (`Button/Button.tsx`), together with its `.module.css` and test. Hooks, services, schemas and utils are not components: they stay in their type folders, with the test next to the file.
 - Router in Declarative mode (`BrowserRouter`, `Routes`, `Route`), imported from `react-router`. Protected and public routes are nested layout routes with `<Outlet />`, not wrappers around each route.
 - Imports: external packages first, then project files (`../` before `./`), then `import type`, then styles. No blank lines between imports, the whole block is one group.
-- Folders: `features/<name>/` (auth, days, workout) hold their own components, hooks, services and schemas. `components/` holds parts used by more than one feature or page (`Button`, `SetRow`, `ExerciseEditor`). Pages stay thin and only compose.
+- Folders: `features/<name>/` (auth, days, workout) hold their own components, hooks, services and schemas. `components/` holds parts used by more than one feature or page (`Button`, `SetRow`, `ScreenHeader`). Pages stay thin and only compose.
 - Types come from zod schemas (`z.infer`), not written twice.
 - Props stay short. Logic for an event sits above `return` in a named handler (`handleAddSet`). A prop gets the handler, or a one-line arrow that calls one (`onRemove={() => handleRemoveSet(index)}`). Building new data (`map`, `filter`, spread) never happens inside a prop. Rendering a list with `map` in JSX is fine.
-- Helpers in `utils/` folders are pure functions with a test. App rules (what goes into the plan or the log, how a workout starts: `applyToPlan`, `createWorkout`) go to `features/<name>/utils/` even with one use. This is not the abstraction that Simplicity forbids. Generic helpers that know nothing about days or workouts (`removeAt`) go to `src/utils/`. A handler that only builds data for `onChange` from props and helpers stays in its component (`handleAddSet`). Pages hold no helpers.
+- Helpers in `utils/` folders are pure functions with a test. App rules (what goes into the plan or the log, how a workout starts: `getPlanExercises`, `createWorkout`) go to `features/<name>/utils/` even with one use. This is not the abstraction that Simplicity forbids. Generic helpers that know nothing about days or workouts (`removeAt`) go to `src/utils/`. A handler that only builds data for `onChange` from props and helpers stays in its component (`handleAddSet`). Pages hold no helpers.
 - The auth hook `useAuth` lives in its own file, separate from the provider. No `eslint-disable` comments to work around structure.
 
 ## Data
@@ -40,7 +40,8 @@ Data fetching: Firestore `onSnapshot` is called only in `services/`, in one `sub
 - A set is `{ reps: number, weight: number }`. Weight is kg, stored as a number. Dates are strings `YYYY-MM-DD`.
 - A day is a named workout (for example `Chest and biceps`) with a `weekday` number, 1 to 7, Monday is 1. Two days may share a weekday (no validation). `subscribeToDays` sorts with one `orderBy("weekday")`, nothing sorts in the pages. Changing the weekday of a day moves it in the list by itself (`onSnapshot`). The date stays only in logs and History, `weekday` is a plan field.
 - A log keeps its own copy of names and sets, so changing the plan never changes history.
-- Finishing a workout writes the log and updates the day in one `writeBatch`: each done set overwrites the same set number in the plan (`applyToPlan`), extra done sets are appended, undone sets stay as they were. There is no separate "last time" view.
+- The day screen (`/workout/:dayId`) is the only place where exercises and sets are edited. The plan is always the whole screen as saved (every exercise and set, without `done`). There is no "only today" mode and no separate "last time" view. `Edit day` changes only the name and the weekday.
+- The bottom button saves the day screen: with no done set it is `Save plan` (writes the exercises to the day), with done sets it is `Finish workout` (writes the log and the day in one `writeBatch`). A new day opens the day screen with one empty exercise.
 - One function per document type converts a Firestore snapshot to our type. No copied field lists.
 - Security rules live in `firestore.rules` (source of truth). Change them only there, never in the Firebase console, then deploy: `npx firebase-tools deploy --only firestore:rules` (it overwrites the console).
 
@@ -64,9 +65,9 @@ Data fetching: Firestore `onSnapshot` is called only in `services/`, in one `sub
 ## Navigation on the phone
 
 - Top left of every sub screen: a back arrow with the name of the screen it returns to (`‹ Days`, `‹ History`), as a `<Link>`.
-- Bottom of the screen: the one main action, full width, in thumb reach (`Save day`, `Finish workout`). A secondary action sits next to it only when it is safe.
-- Destructive actions are never next to the main one and ask for confirmation. `Delete day` is `danger` text in the top right corner, in line with `‹ Days`; tapping it turns the bottom bar into "Delete this day?" with `Cancel` and a red `Delete`. `Delete account` lives in the content.
-- Leaving a workout with done sets, or a day form with unsaved changes, asks "Leave without saving?". Screens with the tab bar have no back arrow.
+- Bottom of the screen: the one main action, full width, in thumb reach (`Save day`, `Save plan`, `Finish workout`). A secondary action sits next to it only when it is safe.
+- Destructive actions are never next to the main one and ask for confirmation. `Delete day` is `danger` text in the top right corner, in line with `‹ Days`; tapping it turns the bottom bar into "Delete this day?" with `Cancel` and a red `Delete`. `Delete account` lives in the content. Removing an exercise or a set on the day screen needs no confirmation, because nothing is saved before the bottom button.
+- Leaving the day screen or a day form with unsaved changes asks "Leave without saving?". Screens with the tab bar have no back arrow.
 
 ## Accessibility
 
