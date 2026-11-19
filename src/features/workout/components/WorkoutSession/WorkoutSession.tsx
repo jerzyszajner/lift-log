@@ -15,6 +15,7 @@ import { createWorkout } from "../../utils/createWorkout";
 import { createWorkoutExercise } from "../../utils/createWorkoutExercise";
 import { formatSets } from "../../utils/formatSets";
 import { getDoneExercises } from "../../utils/getDoneExercises";
+import { getExerciseErrors } from "../../utils/getExerciseErrors";
 import { getPlanExercises } from "../../utils/getPlanExercises";
 import { ExerciseCard } from "../ExerciseCard/ExerciseCard";
 import { WorkoutProgress } from "../WorkoutProgress/WorkoutProgress";
@@ -44,6 +45,7 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
   );
   const [step, setStep] = useState<WorkoutStep>("working");
   const [error, setError] = useState("");
+  const [showErrors, setShowErrors] = useState(false);
 
   function updateExercise(index: number, updated: WorkoutExercise) {
     if (step === "saving") return;
@@ -70,6 +72,7 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
   const canRemoveExercise = exercises.length > 1;
   const allSets = exercises.flatMap((exercise) => exercise.sets);
   const doneCount = allSets.filter((set) => set.done).length;
+  const exerciseErrors = showErrors ? getExerciseErrors(exercises) : null;
 
   async function saveWorkout() {
     setStep("saving");
@@ -97,6 +100,10 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
   }
 
   function handleFinish() {
+    if (getExerciseErrors(exercises)) {
+      setShowErrors(true);
+      return;
+    }
     if (doneCount < allSets.length) {
       setStep("confirming");
       return;
@@ -145,6 +152,8 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
             onInsertBelow={() => handleInsertBelow(index)}
             onRemove={canRemoveExercise ? () => handleRemove(index) : undefined}
             defaultEditing={exercise.name === ""}
+            nameError={exerciseErrors?.[index].name}
+            setErrors={exerciseErrors?.[index].sets}
           />
         ))}
       </div>

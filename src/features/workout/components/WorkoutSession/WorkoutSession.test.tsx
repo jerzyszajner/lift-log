@@ -85,6 +85,30 @@ describe("WorkoutSession", () => {
     expect(await screen.findByText("Workout finished")).toBeTruthy();
   });
 
+  test("does not save an exercise without a name", async () => {
+    render(
+      <MemoryRouter>
+        <WorkoutSession day={day} />
+      </MemoryRouter>,
+    );
+    const toggle = screen.getByRole("button", { name: "Edit exercise 1" });
+
+    await userEvent.click(toggle);
+    await userEvent.click(
+      screen.getByRole("button", { name: "Add exercise below" }),
+    );
+    await userEvent.click(toggle);
+    await userEvent.click(
+      screen.getByRole("checkbox", { name: "Done, set 1" }),
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "Finish workout" }),
+    );
+
+    expect(screen.getByText("Enter an exercise name")).toBeTruthy();
+    expect(finishWorkout).not.toHaveBeenCalled();
+  });
+
   test("shows an error when saving fails", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.mocked(finishWorkout).mockRejectedValue(new Error("offline"));
