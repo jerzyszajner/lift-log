@@ -11,7 +11,12 @@ import {
 import { db } from "../../../services/firebase";
 import { daySchema } from "../schemas/daysSchemas";
 import type { QueryDocumentSnapshot } from "firebase/firestore";
-import type { DayFormValues, Day, DayData } from "../schemas/daysSchemas";
+import type {
+  DayExercise,
+  DayFormValues,
+  Day,
+  DayData,
+} from "../schemas/daysSchemas";
 
 export function toDay(snapshot: QueryDocumentSnapshot): Day {
   return { id: snapshot.id, ...daySchema.parse(snapshot.data()) };
@@ -44,6 +49,14 @@ export function updateDay(uid: string, id: string, values: DayFormValues) {
     weekday: values.weekday,
     exercises: values.exercises,
   });
+}
+
+export function updateExercises(
+  uid: string,
+  id: string,
+  exercises: DayExercise[],
+) {
+  return updateDoc(doc(db, "users", uid, "days", id), { exercises });
 }
 
 export function deleteDay(uid: string, id: string) {
