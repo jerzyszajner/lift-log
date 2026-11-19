@@ -10,10 +10,10 @@ import { formatDate } from "../../../../utils/formatDate";
 import { formatShortDate } from "../../../../utils/formatShortDate";
 import { useAuth } from "../../../auth/hooks/useAuth";
 import { finishWorkout } from "../../services/workoutService";
-import { applyToPlan } from "../../utils/applyToPlan";
 import { createWorkout } from "../../utils/createWorkout";
 import { formatSets } from "../../utils/formatSets";
 import { getDoneExercises } from "../../utils/getDoneExercises";
+import { getPlanExercises } from "../../utils/getPlanExercises";
 import { ExerciseCard } from "../ExerciseCard/ExerciseCard";
 import { WorkoutProgress } from "../WorkoutProgress/WorkoutProgress";
 import type { MouseEvent } from "react";
@@ -37,8 +37,9 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
   const navigate = useNavigate();
 
   const [date] = useState(() => new Date());
-  const [plan] = useState(() => day.exercises);
-  const [exercises, setExercises] = useState(() => createWorkout(plan));
+  const [exercises, setExercises] = useState(() =>
+    createWorkout(day.exercises),
+  );
   const [step, setStep] = useState<WorkoutStep>("working");
   const [error, setError] = useState("");
 
@@ -68,7 +69,7 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
           dayName: day.name,
           exercises: getDoneExercises(exercises),
         },
-        applyToPlan(plan, exercises),
+        getPlanExercises(exercises),
       );
       setStep("finished");
     } catch (err) {
