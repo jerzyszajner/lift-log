@@ -13,7 +13,14 @@ const exercise: WorkoutExercise = {
 
 function CardWithState() {
   const [current, setCurrent] = useState(exercise);
-  return <ExerciseCard number={1} exercise={current} onChange={setCurrent} />;
+  return (
+    <ExerciseCard
+      number={1}
+      exercise={current}
+      onChange={setCurrent}
+      onInsertBelow={() => {}}
+    />
+  );
 }
 
 describe("ExerciseCard", () => {

@@ -11,6 +11,7 @@ import { formatShortDate } from "../../../../utils/formatShortDate";
 import { useAuth } from "../../../auth/hooks/useAuth";
 import { finishWorkout } from "../../services/workoutService";
 import { createWorkout } from "../../utils/createWorkout";
+import { createWorkoutExercise } from "../../utils/createWorkoutExercise";
 import { formatSets } from "../../utils/formatSets";
 import { getDoneExercises } from "../../utils/getDoneExercises";
 import { getPlanExercises } from "../../utils/getPlanExercises";
@@ -48,6 +49,14 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
     setStep("working");
     setExercises((current) =>
       current.map((exercise, i) => (i === index ? updated : exercise)),
+    );
+  }
+
+  function handleInsertBelow(index: number) {
+    if (step === "saving") return;
+    setStep("working");
+    setExercises((current) =>
+      current.toSpliced(index + 1, 0, createWorkoutExercise()),
     );
   }
 
@@ -125,6 +134,7 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
             number={index + 1}
             exercise={exercise}
             onChange={(updated) => updateExercise(index, updated)}
+            onInsertBelow={() => handleInsertBelow(index)}
           />
         ))}
       </div>

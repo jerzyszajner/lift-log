@@ -15,12 +15,14 @@ type ExerciseCardProps = {
   number: number;
   exercise: WorkoutExercise;
   onChange: (exercise: WorkoutExercise) => void;
+  onInsertBelow: () => void;
 };
 
 export function ExerciseCard({
   number,
   exercise,
   onChange,
+  onInsertBelow,
 }: ExerciseCardProps) {
   const [isEditing, setIsEditing] = useState(false);
   const { name, sets } = exercise;
@@ -92,10 +94,16 @@ export function ExerciseCard({
         />
       ))}
       {isEditing && (
-        <Button variant="addNeutral" onClick={handleAddSet}>
-          <Plus />
-          Add set
-        </Button>
+        <>
+          <Button variant="addNeutral" onClick={handleAddSet}>
+            <Plus />
+            Add set
+          </Button>
+          <Button variant="addNeutral" onClick={onInsertBelow}>
+            <Plus />
+            Add exercise below
+          </Button>
+        </>
       )}
     </div>
   );
