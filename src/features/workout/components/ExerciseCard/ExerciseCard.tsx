@@ -1,4 +1,4 @@
-import { Check, Pencil, Plus } from "lucide-react";
+import { Check, Pencil, Plus, Trash } from "lucide-react";
 import { useState } from "react";
 import { Button } from "../../../../components/Button/Button";
 import { Field } from "../../../../components/Field/Field";
@@ -16,6 +16,7 @@ type ExerciseCardProps = {
   exercise: WorkoutExercise;
   onChange: (exercise: WorkoutExercise) => void;
   onInsertBelow: () => void;
+  onRemove?: () => void;
 };
 
 export function ExerciseCard({
@@ -23,6 +24,7 @@ export function ExerciseCard({
   exercise,
   onChange,
   onInsertBelow,
+  onRemove,
 }: ExerciseCardProps) {
   const [isEditing, setIsEditing] = useState(false);
   const { name, sets } = exercise;
@@ -61,6 +63,15 @@ export function ExerciseCard({
           </Field>
         ) : (
           <h2 className={styles.title}>{name}</h2>
+        )}
+        {isEditing && onRemove && (
+          <button
+            type="button"
+            aria-label={`Remove exercise ${number}`}
+            onClick={onRemove}
+          >
+            <Trash />
+          </button>
         )}
         <button
           className={styles.lock}

@@ -8,6 +8,7 @@ import { ErrorMessage } from "../../../../components/ErrorMessage/ErrorMessage";
 import { ScreenHeader } from "../../../../components/ScreenHeader/ScreenHeader";
 import { formatDate } from "../../../../utils/formatDate";
 import { formatShortDate } from "../../../../utils/formatShortDate";
+import { removeAt } from "../../../../utils/removeAt";
 import { useAuth } from "../../../auth/hooks/useAuth";
 import { finishWorkout } from "../../services/workoutService";
 import { createWorkout } from "../../utils/createWorkout";
@@ -60,6 +61,13 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
     );
   }
 
+  function handleRemove(index: number) {
+    if (step === "saving") return;
+    setStep("working");
+    setExercises((current) => removeAt(current, index));
+  }
+
+  const canRemoveExercise = exercises.length > 1;
   const allSets = exercises.flatMap((exercise) => exercise.sets);
   const doneCount = allSets.filter((set) => set.done).length;
 
@@ -135,6 +143,7 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
             exercise={exercise}
             onChange={(updated) => updateExercise(index, updated)}
             onInsertBelow={() => handleInsertBelow(index)}
+            onRemove={canRemoveExercise ? () => handleRemove(index) : undefined}
           />
         ))}
       </div>
