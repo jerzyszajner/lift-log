@@ -1,67 +1,98 @@
-import { Lock, LockOpen, Plus } from "lucide-react";
+import { Check, Pencil, Plus } from "lucide-react";
 import { useState } from "react";
 import { Button } from "../../../../components/Button/Button";
+import { Field } from "../../../../components/Field/Field";
+import { Input } from "../../../../components/Input/Input";
 import { SetRow } from "../../../../components/SetRow/SetRow";
 import { SetRowLabels } from "../../../../components/SetRowLabels/SetRowLabels";
+import { removeAt } from "../../../../utils/removeAt";
+import { updateAt } from "../../../../utils/updateAt";
+import { defaultSet } from "../../../days/schemas/daysSchemas";
 import type { WorkoutExercise, WorkoutSet } from "../../schemas/workoutSchemas";
 import styles from "./ExerciseCard.module.css";
 
 type ExerciseCardProps = {
+  number: number;
   exercise: WorkoutExercise;
   onChange: (exercise: WorkoutExercise) => void;
 };
 
-export function ExerciseCard({ exercise, onChange }: ExerciseCardProps) {
-  const [isUnlocked, setIsUnlocked] = useState(false);
+export function ExerciseCard({
+  number,
+  exercise,
+  onChange,
+}: ExerciseCardProps) {
+  const [isEditing, setIsEditing] = useState(false);
+  const { name, sets } = exercise;
 
-  function updateSet(index: number, changes: Partial<WorkoutSet>) {
-    onChange({
-      ...exercise,
-      sets: exercise.sets.map((set, i) =>
-        i === index ? { ...set, ...changes } : set,
-      ),
-    });
+  function handleNameChange(nextName: string) {
+    onChange({ ...exercise, name: nextName });
   }
 
-  function addSet() {
-    const lastSet = exercise.sets.at(-1);
-    if (!lastSet) return;
-    onChange({
-      ...exercise,
-      sets: [...exercise.sets, { ...lastSet, done: false }],
-    });
+  function handleSetChange(index: number, changes: Partial<WorkoutSet>) {
+    onChange({ ...exercise, sets: updateAt(sets, index, changes) });
+  }
+
+  function handleAddSet() {
+    const lastSet = sets.at(-1) ?? defaultSet;
+    const newSet = { reps: lastSet.reps, weight: lastSet.weight, done: false };
+    onChange({ ...exercise, sets: [...sets, newSet] });
+  }
+
+  function handleRemoveSet(index: number) {
+    onChange({ ...exercise, sets: removeAt(sets, index) });
   }
 
   return (
     <div className={styles.card}>
       <div className={styles.header}>
-        <h2 className={styles.title}>{exercise.name}</h2>
+        {isEditing ? (
+          <Field label="Exercise name">
+            {(controlProps) => (
+              <Input
+                {...controlProps}
+                type="text"
+                value={name}
+                onChange={(e) => handleNameChange(e.target.value)}
+              />
+            )}
+          </Field>
+        ) : (
+          <h2 className={styles.title}>{name}</h2>
+        )}
         <button
           className={styles.lock}
           type="button"
-          aria-label={`Unlock ${exercise.name}`}
-          aria-pressed={isUnlocked}
-          onClick={() => setIsUnlocked(!isUnlocked)}
+          aria-label={`Edit exercise ${number}`}
+          aria-pressed={isEditing}
+          onClick={() => setIsEditing(!isEditing)}
         >
-          {isUnlocked ? <LockOpen /> : <Lock />}
+          {isEditing ? <Check /> : <Pencil />}
         </button>
       </div>
-      {isUnlocked && <SetRowLabels lastLabel="Done" />}
-      {exercise.sets.map((set, index) => (
+      {isEditing && <SetRowLabels />}
+      {sets.map((set, index) => (
         <SetRow
           key={index}
           setNumber={index + 1}
           reps={set.reps}
           weight={set.weight}
-          done={set.done}
-          locked={!isUnlocked || set.done}
-          onRepsChange={(reps) => updateSet(index, { reps })}
-          onWeightChange={(weight) => updateSet(index, { weight })}
-          onDoneChange={(done) => updateSet(index, { done })}
+          done={!isEditing && set.done}
+          locked={!isEditing}
+          onRepsChange={(reps) => handleSetChange(index, { reps })}
+          onWeightChange={(weight) => handleSetChange(index, { weight })}
+          onDoneChange={
+            isEditing ? undefined : (done) => handleSetChange(index, { done })
+          }
+          onRemove={
+            isEditing && sets.length > 1
+              ? () => handleRemoveSet(index)
+              : undefined
+          }
         />
       ))}
-      {isUnlocked && (
-        <Button variant="addNeutral" onClick={addSet}>
+      {isEditing && (
+        <Button variant="addNeutral" onClick={handleAddSet}>
           <Plus />
           Add set
         </Button>

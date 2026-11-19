@@ -122,6 +122,7 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
         {exercises.map((exercise, index) => (
           <ExerciseCard
             key={exercise.id}
+            number={index + 1}
             exercise={exercise}
             onChange={(updated) => updateExercise(index, updated)}
           />

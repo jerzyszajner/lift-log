@@ -1,26 +1,51 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, test, vi } from "vitest";
+import { useState } from "react";
+import { describe, expect, test } from "vitest";
 import { ExerciseCard } from "./ExerciseCard";
+import type { WorkoutExercise } from "../../schemas/workoutSchemas";
 
-const exercise = {
+const exercise: WorkoutExercise = {
   id: "1",
   name: "Bench press",
   sets: [{ reps: 10, weight: 50, done: false }],
 };
 
-describe("ExerciseCard", () => {
-  test("shows steppers only after unlocking", async () => {
-    render(<ExerciseCard exercise={exercise} onChange={vi.fn()} />);
-    const lock = screen.getByRole("button", { name: "Unlock Bench press" });
+function CardWithState() {
+  const [current, setCurrent] = useState(exercise);
+  return <ExerciseCard number={1} exercise={current} onChange={setCurrent} />;
+}
 
-    expect(lock.getAttribute("aria-pressed")).toBe("false");
+describe("ExerciseCard", () => {
+  test("shows the editor only while editing", async () => {
+    render(<CardWithState />);
+    const toggle = screen.getByRole("button", { name: "Edit exercise 1" });
+
+    expect(toggle.getAttribute("aria-pressed")).toBe("false");
     expect(screen.getByText("50 kg × 10")).toBeTruthy();
     expect(screen.queryByRole("textbox")).toBeNull();
 
-    await userEvent.click(lock);
+    await userEvent.click(toggle);
 
-    expect(lock.getAttribute("aria-pressed")).toBe("true");
-    expect(screen.getByRole("textbox", { name: "Weight, set 1" })).toBeTruthy();
+    expect(toggle.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("textbox", { name: "Exercise name" })).toBeTruthy();
+    expect(screen.queryByRole("checkbox")).toBeNull();
+  });
+
+  test("keeps a done set done after editing", async () => {
+    render(<CardWithState />);
+    const toggle = screen.getByRole("button", { name: "Edit exercise 1" });
+
+    await userEvent.click(
+      screen.getByRole("checkbox", { name: "Done, set 1" }),
+    );
+    await userEvent.click(toggle);
+    await userEvent.click(screen.getByRole("button", { name: "Add set" }));
+    await userEvent.click(toggle);
+
+    const done = screen.getByRole("checkbox", { name: "Done, set 1" });
+    const added = screen.getByRole("checkbox", { name: "Done, set 2" });
+    expect((done as HTMLInputElement).checked).toBe(true);
+    expect((added as HTMLInputElement).checked).toBe(false);
   });
 });

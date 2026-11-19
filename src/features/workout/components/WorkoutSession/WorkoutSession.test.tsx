@@ -33,13 +33,13 @@ async function finishFirstSet() {
     </MemoryRouter>,
   );
 
-  await userEvent.click(
-    screen.getByRole("button", { name: "Unlock Bench press" }),
-  );
+  const toggle = screen.getByRole("button", { name: "Edit exercise 1" });
+  await userEvent.click(toggle);
   await userEvent.type(
     screen.getByRole("textbox", { name: "Weight, set 1" }),
     "70",
   );
+  await userEvent.click(toggle);
   await userEvent.click(screen.getByRole("checkbox", { name: "Done, set 1" }));
   await userEvent.click(screen.getByRole("button", { name: "Finish workout" }));
   await userEvent.click(screen.getByRole("button", { name: "Finish" }));
