@@ -31,6 +31,12 @@ describe("createWorkout", () => {
     expect(first.id).not.toBe(second.id);
   });
 
+  test("starts an empty plan with one empty exercise", () => {
+    const workout = createWorkout([]);
+    expect(workout).toHaveLength(1);
+    expect(workout[0].name).toBe("");
+  });
+
   test("does not change the plan", () => {
     createWorkout(plan);
     expect(plan[0].sets[0]).toEqual({ reps: 10, weight: 60 });
