@@ -16,6 +16,7 @@ type DayFormProps = {
   defaultValues?: DayFormValues;
   confirmBar?: ReactNode;
   onDirtyChange?: (isDirty: boolean) => void;
+  children?: ReactNode;
 };
 
 export function DayForm({
@@ -23,6 +24,7 @@ export function DayForm({
   defaultValues,
   confirmBar,
   onDirtyChange,
+  children,
 }: DayFormProps) {
   const [submitError, setSubmitError] = useState("");
   const {
@@ -64,6 +66,7 @@ export function DayForm({
             <WeekdayPicker value={field.value} onChange={field.onChange} />
           )}
         />
+        {children}
       </div>
       <div className={styles.actions}>
         {confirmBar ?? (
