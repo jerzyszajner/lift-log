@@ -53,6 +53,44 @@ describe("ExerciseCard", () => {
     expect(screen.getByRole("textbox", { name: "Exercise name" })).toBeTruthy();
   });
 
+  test("stays in editing while the name is empty", async () => {
+    render(
+      <ExerciseCard
+        number={1}
+        exercise={{ ...exercise, name: " " }}
+        onChange={() => {}}
+        onInsertBelow={() => {}}
+        defaultEditing
+      />,
+    );
+    const toggle = screen.getByRole("button", { name: "Edit exercise 1" });
+
+    expect((toggle as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  test("stays in editing after an error is fixed", () => {
+    const { rerender } = render(
+      <ExerciseCard
+        number={1}
+        exercise={exercise}
+        onChange={() => {}}
+        onInsertBelow={() => {}}
+        nameError="Enter a name"
+      />,
+    );
+
+    rerender(
+      <ExerciseCard
+        number={1}
+        exercise={exercise}
+        onChange={() => {}}
+        onInsertBelow={() => {}}
+      />,
+    );
+
+    expect(screen.getByRole("textbox", { name: "Exercise name" })).toBeTruthy();
+  });
+
   test("names the card group by its number", () => {
     render(<CardWithState />);
 

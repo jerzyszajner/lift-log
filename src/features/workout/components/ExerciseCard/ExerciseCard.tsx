@@ -35,7 +35,11 @@ export function ExerciseCard({
   const [isEditing, setIsEditing] = useState(defaultEditing);
   const { name, sets } = exercise;
   const hasErrors = Boolean(nameError) || Boolean(setErrors?.some(Boolean));
-  const showEditor = isEditing || hasErrors;
+  const canClose = name.trim() !== "" && !hasErrors;
+
+  if (hasErrors && !isEditing) {
+    setIsEditing(true);
+  }
 
   function handleNameChange(nextName: string) {
     onChange({ ...exercise, name: nextName });
@@ -58,8 +62,8 @@ export function ExerciseCard({
   return (
     <div className={styles.card} role="group" aria-label={`Exercise ${number}`}>
       <div className={styles.header}>
-        {!showEditor && <h2 className={styles.title}>{name}</h2>}
-        {showEditor && onRemove && (
+        {!isEditing && <h2 className={styles.title}>{name}</h2>}
+        {isEditing && onRemove && (
           <button
             className={styles.iconButton}
             type="button"
@@ -73,13 +77,14 @@ export function ExerciseCard({
           className={styles.iconButton}
           type="button"
           aria-label={`Edit exercise ${number}`}
-          aria-pressed={showEditor}
-          onClick={() => setIsEditing(!showEditor)}
+          aria-pressed={isEditing}
+          disabled={isEditing && !canClose}
+          onClick={() => setIsEditing(!isEditing)}
         >
-          {showEditor ? <Check /> : <Pencil />}
+          {isEditing ? <Check /> : <Pencil />}
         </button>
       </div>
-      {showEditor && (
+      {isEditing && (
         <Field label="Exercise name" error={nameError}>
           {(controlProps) => (
             <Input
@@ -91,29 +96,29 @@ export function ExerciseCard({
           )}
         </Field>
       )}
-      {showEditor && <SetRowLabels />}
+      {isEditing && <SetRowLabels />}
       {sets.map((set, index) => (
         <SetRow
           key={index}
           setNumber={index + 1}
           reps={set.reps}
           weight={set.weight}
-          done={!showEditor && set.done}
-          locked={!showEditor}
-          error={showEditor ? setErrors?.[index] : undefined}
+          done={!isEditing && set.done}
+          locked={!isEditing}
+          error={isEditing ? setErrors?.[index] : undefined}
           onRepsChange={(reps) => handleSetChange(index, { reps })}
           onWeightChange={(weight) => handleSetChange(index, { weight })}
           onDoneChange={
-            showEditor ? undefined : (done) => handleSetChange(index, { done })
+            isEditing ? undefined : (done) => handleSetChange(index, { done })
           }
           onRemove={
-            showEditor && sets.length > 1
+            isEditing && sets.length > 1
               ? () => handleRemoveSet(index)
               : undefined
           }
         />
       ))}
-      {showEditor && (
+      {isEditing && (
         <>
           <Button variant="addNeutral" onClick={handleAddSet}>
             <Plus />
