@@ -2,6 +2,7 @@ import { ErrorMessage } from "../../components/ErrorMessage/ErrorMessage";
 import { ScreenHeader } from "../../components/ScreenHeader/ScreenHeader";
 import { LogList } from "../../features/history/components/LogList/LogList";
 import { useLogs } from "../../features/history/hooks/useLogs";
+import styles from "./HistoryPage.module.css";
 
 export function HistoryPage() {
   const { logs, isLoading, hasError } = useLogs();
@@ -15,7 +16,7 @@ export function HistoryPage() {
   }
 
   return (
-    <div>
+    <div className={styles.page}>
       <ScreenHeader title="History" />
       <LogList logs={logs} />
     </div>
