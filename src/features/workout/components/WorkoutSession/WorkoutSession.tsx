@@ -43,20 +43,17 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
   const navigate = useNavigate();
 
   const [date] = useState(() => new Date());
-  const [exercises, setExercises] = useState(() =>
-    createWorkout(day.exercises),
-  );
+  const [initialExercises] = useState(() => createWorkout(day.exercises));
+  const [exercises, setExercises] = useState(initialExercises);
   const [step, setStep] = useState<WorkoutStep>("working");
   const [error, setError] = useState("");
   const [showErrors, setShowErrors] = useState(false);
-  const [isDirty, setIsDirty] = useState(false);
 
   function changeExercises(
     change: (current: WorkoutExercise[]) => WorkoutExercise[],
   ) {
     if (step === "saving") return;
     setStep("working");
-    setIsDirty(true);
     setExercises(change);
   }
 
@@ -77,6 +74,7 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
   const canRemoveExercise = exercises.length > 1;
   const allSets = exercises.flatMap((exercise) => exercise.sets);
   const doneCount = allSets.filter((set) => set.done).length;
+  const isDirty = JSON.stringify(exercises) !== JSON.stringify(initialExercises);
   const exerciseErrors = showErrors ? getExerciseErrors(exercises) : null;
 
   async function saveWorkout() {
