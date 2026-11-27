@@ -22,12 +22,16 @@
   border-color: var(--color-border);
 }
 
-.addNeutral {
+.addNeutral,
+.dangerSecondary {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-3);
   min-height: var(--control-height);
+}
+
+.addNeutral {
   color: var(--color-text-secondary);
   background: transparent;
   border: 1.5px dashed var(--color-border-strong);
