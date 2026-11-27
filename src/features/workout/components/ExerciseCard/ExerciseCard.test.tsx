@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { ExerciseCard } from "./ExerciseCard";
 import type { WorkoutExercise } from "../../schemas/workoutSchemas";
 
@@ -11,84 +11,91 @@ const exercise: WorkoutExercise = {
   sets: [{ reps: 10, weight: 50, done: false }],
 };
 
+const baseProps = {
+  number: 1,
+  exercise,
+  isOpen: true,
+  isEditing: false,
+  onToggle: () => {},
+  onEdit: () => {},
+  onChange: () => {},
+  onInsertBelow: () => {},
+};
+
 function CardWithState() {
   const [current, setCurrent] = useState(exercise);
+  const [isEditing, setIsEditing] = useState(false);
   return (
     <ExerciseCard
-      number={1}
+      {...baseProps}
       exercise={current}
+      isEditing={isEditing}
+      onEdit={() => setIsEditing(!isEditing)}
       onChange={setCurrent}
-      onInsertBelow={() => {}}
     />
   );
 }
 
 describe("ExerciseCard", () => {
-  test("shows the editor only while editing", async () => {
-    render(<CardWithState />);
-    const toggle = screen.getByRole("button", { name: "Edit exercise 1" });
+  test("shows the editor only while editing", () => {
+    const { rerender } = render(<ExerciseCard {...baseProps} />);
 
-    expect(toggle.getAttribute("aria-pressed")).toBe("false");
     expect(screen.getByText("50 kg × 10")).toBeTruthy();
     expect(screen.queryByRole("textbox")).toBeNull();
 
-    await userEvent.click(toggle);
+    rerender(<ExerciseCard {...baseProps} isEditing />);
 
-    expect(toggle.getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByRole("textbox", { name: "Exercise name" })).toBeTruthy();
-    expect(screen.queryByRole("checkbox")).toBeNull();
   });
 
-  test("starts in editing when defaultEditing is set", () => {
+  test("hides the sets while closed", () => {
+    render(<ExerciseCard {...baseProps} isOpen={false} />);
+
+    const toggle = screen.getByRole("button", { name: "Bench press" });
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(screen.queryByText("50 kg × 10")).toBeNull();
+  });
+
+  test("shows the progress once a set is done", () => {
+    const done = { ...exercise, sets: [{ reps: 10, weight: 50, done: true }] };
+
+    render(<ExerciseCard {...baseProps} isOpen={false} exercise={done} />);
+
+    expect(screen.getByText("1 of 1 set")).toBeTruthy();
+  });
+
+  test("reports the toggle and the edit button", async () => {
+    const onToggle = vi.fn();
+    const onEdit = vi.fn();
     render(
       <ExerciseCard
-        number={1}
-        exercise={exercise}
-        onChange={() => {}}
-        onInsertBelow={() => {}}
-        defaultEditing
+        {...baseProps}
+        isOpen={false}
+        onToggle={onToggle}
+        onEdit={onEdit}
       />,
     );
 
-    expect(screen.getByRole("textbox", { name: "Exercise name" })).toBeTruthy();
+    await userEvent.click(screen.getByRole("button", { name: "Bench press" }));
+    await userEvent.click(
+      screen.getByRole("button", { name: "Edit exercise 1" }),
+    );
+
+    expect(onToggle).toHaveBeenCalledTimes(1);
+    expect(onEdit).toHaveBeenCalledTimes(1);
   });
 
-  test("stays in editing while the name is empty", async () => {
+  test("disables finishing the edit while the name is empty", () => {
     render(
       <ExerciseCard
-        number={1}
+        {...baseProps}
         exercise={{ ...exercise, name: " " }}
-        onChange={() => {}}
-        onInsertBelow={() => {}}
-        defaultEditing
+        isEditing
       />,
     );
-    const toggle = screen.getByRole("button", { name: "Edit exercise 1" });
+    const button = screen.getByRole("button", { name: "Edit exercise 1" });
 
-    expect((toggle as HTMLButtonElement).disabled).toBe(true);
-  });
-
-  test("stays in editing after an error is fixed", () => {
-    const { rerender } = render(
-      <ExerciseCard
-        number={1}
-        exercise={exercise}
-        onChange={() => {}}
-        onInsertBelow={() => {}}
-        nameError="Enter a name"
-      />,
-    );
-
-    rerender(
-      <ExerciseCard
-        number={1}
-        exercise={exercise}
-        onChange={() => {}}
-        onInsertBelow={() => {}}
-      />,
-    );
-
-    expect(screen.getByRole("textbox", { name: "Exercise name" })).toBeTruthy();
+    expect((button as HTMLButtonElement).disabled).toBe(true);
   });
 
   test("keeps a done set locked while editing", async () => {

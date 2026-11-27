@@ -20,6 +20,7 @@ import { formatSets } from "../../utils/formatSets";
 import { getDoneExercises } from "../../utils/getDoneExercises";
 import { getExerciseErrors } from "../../utils/getExerciseErrors";
 import { getPlanExercises } from "../../utils/getPlanExercises";
+import { hasExerciseErrors } from "../../utils/hasExerciseErrors";
 import { ExerciseCard } from "../ExerciseCard/ExerciseCard";
 import { WorkoutProgress } from "../WorkoutProgress/WorkoutProgress";
 import type { MouseEvent } from "react";
@@ -48,6 +49,13 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
   const [step, setStep] = useState<WorkoutStep>("working");
   const [error, setError] = useState("");
   const [showErrors, setShowErrors] = useState(false);
+  const emptyExercise = initialExercises.find(
+    (exercise) => exercise.name === "",
+  );
+  const [openId, setOpenId] = useState<string | null>(
+    (emptyExercise ?? initialExercises[0])?.id ?? null,
+  );
+  const [isEditing, setIsEditing] = useState(Boolean(emptyExercise));
 
   function changeExercises(
     change: (current: WorkoutExercise[]) => WorkoutExercise[],
@@ -62,14 +70,53 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
     changeExercises((current) => updateAt(current, index, updated));
   }
 
+  function isOpenCardInvalid() {
+    const openExercise = exercises.find((exercise) => exercise.id === openId);
+    return openExercise !== undefined && hasExerciseErrors(openExercise);
+  }
+
+  function openCard(id: string, editing: boolean) {
+    if (id !== openId && isOpenCardInvalid()) {
+      setShowErrors(true);
+      return;
+    }
+    setOpenId(id);
+    setIsEditing(editing);
+  }
+
+  function handleToggle(id: string) {
+    if (id === openId) {
+      setOpenId(null);
+      return;
+    }
+    openCard(id, false);
+  }
+
+  function handleEdit(id: string) {
+    if (id === openId && isEditing) {
+      setIsEditing(false);
+      return;
+    }
+    openCard(id, true);
+  }
+
   function handleInsertBelow(index: number) {
-    changeExercises((current) =>
-      insertAt(current, index + 1, createWorkoutExercise()),
-    );
+    if (step === "saving") return;
+    if (isOpenCardInvalid()) {
+      setShowErrors(true);
+      return;
+    }
+    const created = createWorkoutExercise();
+    changeExercises((current) => insertAt(current, index + 1, created));
+    setOpenId(created.id);
+    setIsEditing(true);
   }
 
   function handleRemove(index: number) {
+    if (step === "saving") return;
     changeExercises((current) => removeAt(current, index));
+    setOpenId(null);
+    setIsEditing(false);
   }
 
   const canRemoveExercise = exercises.length > 1;
@@ -120,8 +167,11 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
   }
 
   function handleSave() {
-    if (getExerciseErrors(exercises)) {
+    const invalidExercise = exercises.find(hasExerciseErrors);
+    if (invalidExercise) {
       setShowErrors(true);
+      setOpenId(invalidExercise.id);
+      setIsEditing(true);
       return;
     }
     if (doneCount === 0) {
@@ -172,10 +222,13 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
             key={exercise.id}
             number={index + 1}
             exercise={exercise}
+            isOpen={exercise.id === openId}
+            isEditing={isEditing && exercise.id === openId}
+            onToggle={() => handleToggle(exercise.id)}
+            onEdit={() => handleEdit(exercise.id)}
             onChange={(updated) => updateExercise(index, updated)}
             onInsertBelow={() => handleInsertBelow(index)}
             onRemove={canRemoveExercise ? () => handleRemove(index) : undefined}
-            defaultEditing={exercise.name === ""}
             nameError={exerciseErrors?.[index].name}
             setErrors={exerciseErrors?.[index].sets}
           />

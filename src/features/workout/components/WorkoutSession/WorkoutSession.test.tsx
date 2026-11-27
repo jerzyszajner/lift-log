@@ -30,6 +30,14 @@ const day: Day = {
   ],
 };
 
+const dayWithTwoExercises: Day = {
+  ...day,
+  exercises: [
+    ...day.exercises,
+    { name: "Squat", sets: [{ reps: 5, weight: 100 }] },
+  ],
+};
+
 async function finishFirstSet() {
   render(
     <MemoryRouter>
@@ -129,15 +137,15 @@ describe("WorkoutSession", () => {
         <WorkoutSession day={day} />
       </MemoryRouter>,
     );
-    const toggle = screen.getByRole("button", { name: "Edit exercise 1" });
 
-    await userEvent.click(toggle);
-    await userEvent.click(
-      screen.getByRole("button", { name: "Add exercise below" }),
-    );
-    await userEvent.click(toggle);
     await userEvent.click(
       screen.getByRole("checkbox", { name: "Done, set 1" }),
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "Edit exercise 1" }),
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "Add exercise below" }),
     );
     await userEvent.click(
       screen.getByRole("button", { name: "Finish workout" }),
@@ -145,6 +153,39 @@ describe("WorkoutSession", () => {
 
     expect(screen.getByText("Enter an exercise name")).toBeTruthy();
     expect(finishWorkout).not.toHaveBeenCalled();
+  });
+
+  test("opens one exercise at a time", async () => {
+    render(
+      <MemoryRouter>
+        <WorkoutSession day={dayWithTwoExercises} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getAllByRole("checkbox")).toHaveLength(2);
+
+    await userEvent.click(screen.getByRole("button", { name: "Squat" }));
+
+    expect(screen.getAllByRole("checkbox")).toHaveLength(1);
+  });
+
+  test("does not leave an exercise without a name", async () => {
+    render(
+      <MemoryRouter>
+        <WorkoutSession day={dayWithTwoExercises} />
+      </MemoryRouter>,
+    );
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Edit exercise 1" }),
+    );
+    await userEvent.clear(
+      screen.getByRole("textbox", { name: "Exercise name" }),
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Squat" }));
+
+    expect(screen.getByText("Enter an exercise name")).toBeTruthy();
+    expect(screen.getByRole("textbox", { name: "Exercise name" })).toBeTruthy();
   });
 
   test("shows an error when saving fails", async () => {
