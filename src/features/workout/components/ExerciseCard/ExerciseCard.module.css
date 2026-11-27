@@ -54,6 +54,13 @@
   font-weight: 700;
 }
 
+.progress {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
 .sets {
   display: flex;
   flex-direction: column;

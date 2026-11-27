@@ -87,7 +87,9 @@ export function ExerciseCard({
               <span>
                 <span className={styles.title}>{name}</span>
                 {doneCount > 0 && (
-                  <span>{`${doneCount} of ${formatSets(sets.length)}`}</span>
+                  <span className={styles.progress}>
+                    {`${doneCount} of ${formatSets(sets.length)}`}
+                  </span>
                 )}
               </span>
             </button>
