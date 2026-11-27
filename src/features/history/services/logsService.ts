@@ -25,7 +25,16 @@ export function subscribeToLogs(
       orderBy("date", "desc"),
       limit(30),
     ),
-    (snapshot) => onData(snapshot.docs.map(toLog)),
+    (snapshot) => {
+      let logs: Log[];
+      try {
+        logs = snapshot.docs.map(toLog);
+      } catch (err) {
+        onError(err as Error);
+        return;
+      }
+      onData(logs);
+    },
     onError,
   );
 }
