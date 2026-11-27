@@ -42,6 +42,10 @@ Data fetching: Firestore `onSnapshot` is called only in `services/`, in one `sub
 - A log keeps its own copy of names and sets, so changing the plan never changes history.
 - The day screen (`/workout/:dayId`) is the only place where exercises and sets are edited. The plan is always the whole screen as saved (every exercise and set, without `done`). There is no "only today" mode and no separate "last time" view. `Edit day` changes only the name and the weekday.
 - The bottom button saves the day screen: with no done set it is `Save plan` (writes the exercises to the day), with done sets it is `Finish workout` (writes the log and the day in one `writeBatch`). A new day opens the day screen with one empty exercise.
+- Exercise cards on the day screen are an accordion: one card is open at a time, opening another closes the previous one. A new exercise opens in edit mode.
+- The pencil sits in the card header, also on a collapsed card. Tapping it opens the card in edit mode.
+- A card with an error (empty name, invalid set) stays in edit mode until it is fixed, and no other card opens.
+- A collapsed card shows only its name. The progress line (`1 of 4 sets`) appears under the name after the first done set.
 - One function per document type converts a Firestore snapshot to our type. No copied field lists.
 - Security rules live in `firestore.rules` (source of truth). Change them only there, never in the Firebase console, then deploy: `npx firebase-tools deploy --only firestore:rules` (it overwrites the console).
 
