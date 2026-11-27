@@ -38,7 +38,7 @@ export function HistoryDetailPage() {
         title={log.dayName}
         back={<BackLink to="/history" label="History" />}
       >
-        <p>{formatLogDate(log.date)}</p>
+        <p className={styles.date}>{formatLogDate(log.date)}</p>
       </ScreenHeader>
       {log.exercises.map((exercise, index) => (
         <LogExercise key={index} exercise={exercise} />
