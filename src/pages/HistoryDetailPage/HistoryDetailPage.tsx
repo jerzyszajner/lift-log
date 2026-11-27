@@ -5,6 +5,7 @@ import { ScreenHeader } from "../../components/ScreenHeader/ScreenHeader";
 import { LogExercise } from "../../features/history/components/LogExercise/LogExercise";
 import { useLogs } from "../../features/history/hooks/useLogs";
 import { formatLogDate } from "../../features/history/utils/formatLogDate";
+import styles from "./HistoryDetailPage.module.css";
 
 export function HistoryDetailPage() {
   const { logId } = useParams();
@@ -21,18 +22,18 @@ export function HistoryDetailPage() {
 
   if (!log) {
     return (
-      <main>
+      <main className={styles.page}>
         <ScreenHeader
           title="Workout not found"
           back={<BackLink to="/history" label="History" />}
         />
-        <p>This workout does not exist.</p>
+        <p className={styles.message}>This workout does not exist.</p>
       </main>
     );
   }
 
   return (
-    <main>
+    <main className={styles.page}>
       <ScreenHeader
         title={log.dayName}
         back={<BackLink to="/history" label="History" />}
