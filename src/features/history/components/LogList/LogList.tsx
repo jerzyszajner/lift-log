@@ -1,8 +1,10 @@
 import { Link } from "react-router";
+import { ChevronRight } from "lucide-react";
 import { formatSets } from "../../../workout/utils/formatSets";
 import { countSets } from "../../utils/countSets";
 import { formatLogDate } from "../../utils/formatLogDate";
 import type { Log } from "../../../workout/schemas/workoutSchemas";
+import styles from "./LogList.module.css";
 
 type LogListProps = {
   logs: Log[];
@@ -10,17 +12,22 @@ type LogListProps = {
 
 export function LogList({ logs }: LogListProps) {
   if (logs.length === 0) {
-    return <p>No workouts yet.</p>;
+    return <p className={styles.empty}>No workouts yet.</p>;
   }
 
   return (
-    <ul>
+    <ul className={styles.list}>
       {logs.map((log) => (
         <li key={log.id}>
-          <Link to={`/history/${log.id}`}>
-            <p>{formatLogDate(log.date)}</p>
-            <p>{log.dayName}</p>
-            <p>{formatSets(countSets(log.exercises))}</p>
+          <Link className={styles.item} to={`/history/${log.id}`}>
+            <div className={styles.info}>
+              <p className={styles.date}>{formatLogDate(log.date)}</p>
+              <p className={styles.name}>{log.dayName}</p>
+              <p className={styles.meta}>
+                {formatSets(countSets(log.exercises))}
+              </p>
+            </div>
+            <ChevronRight className={styles.chevron} size={20} />
           </Link>
         </li>
       ))}
