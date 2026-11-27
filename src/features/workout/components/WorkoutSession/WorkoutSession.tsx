@@ -54,6 +54,7 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
   ) {
     if (step === "saving") return;
     setStep("working");
+    setError("");
     setExercises(change);
   }
 
