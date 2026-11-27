@@ -62,16 +62,12 @@ export function ExerciseCard({
   return (
     <div className={styles.card} role="group" aria-label={`Exercise ${number}`}>
       <div className={styles.header}>
-        {!isEditing && <h2 className={styles.title}>{name}</h2>}
-        {isEditing && onRemove && (
-          <button
-            className={styles.iconButton}
-            type="button"
-            aria-label={`Remove exercise ${number}`}
-            onClick={onRemove}
-          >
-            <Trash />
-          </button>
+        {isEditing ? (
+          <span className={styles.title} aria-hidden="true">
+            Exercise name
+          </span>
+        ) : (
+          <h2 className={styles.title}>{name}</h2>
         )}
         <button
           className={styles.iconButton}
@@ -85,7 +81,7 @@ export function ExerciseCard({
         </button>
       </div>
       {isEditing && (
-        <Field label="Exercise name" error={nameError}>
+        <Field label="Exercise name" hideLabel error={nameError}>
           {(controlProps) => (
             <Input
               {...controlProps}
@@ -128,6 +124,12 @@ export function ExerciseCard({
             <Plus />
             Add exercise below
           </Button>
+          {onRemove && (
+            <Button variant="dangerSecondary" onClick={onRemove}>
+              <Trash />
+              Remove exercise
+            </Button>
+          )}
         </>
       )}
     </div>
