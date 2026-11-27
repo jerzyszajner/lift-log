@@ -1,4 +1,6 @@
 import { Link } from "react-router";
+import { formatSets } from "../../../workout/utils/formatSets";
+import { countSets } from "../../utils/countSets";
 import { formatLogDate } from "../../utils/formatLogDate";
 import type { Log } from "../../../workout/schemas/workoutSchemas";
 
@@ -18,10 +20,7 @@ export function LogList({ logs }: LogListProps) {
           <Link to={`/history/${log.id}`}>
             <p>{formatLogDate(log.date)}</p>
             <p>{log.dayName}</p>
-            <p>
-              {log.exercises.length}{" "}
-              {log.exercises.length === 1 ? "exercise" : "exercises"}
-            </p>
+            <p>{formatSets(countSets(log.exercises))}</p>
           </Link>
         </li>
       ))}
