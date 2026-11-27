@@ -31,7 +31,7 @@ describe("LogList", () => {
     );
 
     const link = screen.getByRole("link", {
-      name: "Chest and biceps, 17 Nov, 3 sets",
+      name: "17 Nov Chest and biceps 3 sets",
     });
 
     expect(link.getAttribute("href")).toBe("/history/abc");
