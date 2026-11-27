@@ -24,3 +24,5 @@ export const logSchema = z.object({
 });
 
 export type LogData = z.infer<typeof logSchema>;
+
+export type Log = LogData & { id: string };
