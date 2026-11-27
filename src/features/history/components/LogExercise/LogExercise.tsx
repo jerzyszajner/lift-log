@@ -1,4 +1,5 @@
 import type { DayExercise } from "../../../days/schemas/daysSchemas";
+import styles from "./LogExercise.module.css";
 
 type LogExerciseProps = {
   exercise: DayExercise;
@@ -6,12 +7,15 @@ type LogExerciseProps = {
 
 export function LogExercise({ exercise }: LogExerciseProps) {
   return (
-    <section>
-      <h2>{exercise.name}</h2>
-      <ul>
+    <section className={styles.card}>
+      <h2 className={styles.name}>{exercise.name}</h2>
+      <ul className={styles.sets}>
         {exercise.sets.map((set, index) => (
-          <li key={index}>
-            Set {index + 1}: {set.weight} kg × {set.reps}
+          <li key={index} className={styles.set}>
+            <span className={styles.label}>Set {index + 1}</span>
+            <span className={styles.value}>
+              {set.weight} kg × {set.reps}
+            </span>
           </li>
         ))}
       </ul>
