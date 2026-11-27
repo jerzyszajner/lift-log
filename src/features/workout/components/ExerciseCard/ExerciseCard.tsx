@@ -76,8 +76,13 @@ export function ExerciseCard({
             Exercise name
           </span>
         ) : (
-          <h2>
-            <button type="button" aria-expanded={isOpen} onClick={onToggle}>
+          <h2 className={styles.heading}>
+            <button
+              className={styles.toggle}
+              type="button"
+              aria-expanded={isOpen}
+              onClick={onToggle}
+            >
               {isOpen ? <ChevronUp /> : <ChevronDown />}
               <span>
                 <span className={styles.title}>{name}</span>
@@ -114,29 +119,35 @@ export function ExerciseCard({
             </Field>
           )}
           {isEditing && <SetRowLabels />}
-          {sets.map((set, index) => (
-            <SetRow
-              key={index}
-              setNumber={index + 1}
-              reps={set.reps}
-              weight={set.weight}
-              done={set.done}
-              locked={!isEditing || set.done}
-              error={isEditing ? setErrors?.[index] : undefined}
-              onRepsChange={(reps) => handleSetChange(index, { reps })}
-              onWeightChange={(weight) => handleSetChange(index, { weight })}
-              onDoneChange={
-                isEditing
-                  ? undefined
-                  : (done) => handleSetChange(index, { done })
-              }
-              onRemove={
-                isEditing && sets.length > 1
-                  ? () => handleRemoveSet(index)
-                  : undefined
-              }
-            />
-          ))}
+          <div
+            className={
+              isEditing ? styles.sets : `${styles.sets} ${styles.indented}`
+            }
+          >
+            {sets.map((set, index) => (
+              <SetRow
+                key={index}
+                setNumber={index + 1}
+                reps={set.reps}
+                weight={set.weight}
+                done={set.done}
+                locked={!isEditing || set.done}
+                error={isEditing ? setErrors?.[index] : undefined}
+                onRepsChange={(reps) => handleSetChange(index, { reps })}
+                onWeightChange={(weight) => handleSetChange(index, { weight })}
+                onDoneChange={
+                  isEditing
+                    ? undefined
+                    : (done) => handleSetChange(index, { done })
+                }
+                onRemove={
+                  isEditing && sets.length > 1
+                    ? () => handleRemoveSet(index)
+                    : undefined
+                }
+              />
+            ))}
+          </div>
           {isEditing && (
             <>
               <Button variant="addNeutral" onClick={handleAddSet}>
