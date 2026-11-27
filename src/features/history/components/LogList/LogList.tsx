@@ -17,20 +17,28 @@ export function LogList({ logs }: LogListProps) {
 
   return (
     <ul className={styles.list}>
-      {logs.map((log) => (
-        <li key={log.id}>
-          <Link className={styles.item} to={`/history/${log.id}`}>
-            <div className={styles.info}>
-              <p className={styles.date}>{formatLogDate(log.date)}</p>
-              <p className={styles.name}>{log.dayName}</p>
-              <p className={styles.meta}>
-                {formatSets(countSets(log.exercises))}
-              </p>
-            </div>
-            <ChevronRight className={styles.chevron} size={20} />
-          </Link>
-        </li>
-      ))}
+      {logs.map((log) => {
+        const date = formatLogDate(log.date);
+        const sets = formatSets(countSets(log.exercises));
+        const label = `${log.dayName}, ${date}, ${sets}`;
+
+        return (
+          <li key={log.id}>
+            <Link
+              className={styles.item}
+              to={`/history/${log.id}`}
+              aria-label={label}
+            >
+              <div className={styles.info}>
+                <p className={styles.date}>{date}</p>
+                <p className={styles.name}>{log.dayName}</p>
+                <p className={styles.meta}>{sets}</p>
+              </div>
+              <ChevronRight className={styles.chevron} size={20} />
+            </Link>
+          </li>
+        );
+      })}
     </ul>
   );
 }
