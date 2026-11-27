@@ -188,6 +188,22 @@ describe("WorkoutSession", () => {
     expect(screen.getByRole("textbox", { name: "Exercise name" })).toBeTruthy();
   });
 
+  test("keeps an exercise in editing while a set is invalid", async () => {
+    render(
+      <MemoryRouter>
+        <WorkoutSession day={day} />
+      </MemoryRouter>,
+    );
+    const toggle = screen.getByRole("button", { name: "Edit exercise 1" });
+
+    await userEvent.click(toggle);
+    await userEvent.clear(screen.getByRole("textbox", { name: "Reps, set 1" }));
+    await userEvent.click(toggle);
+
+    expect(screen.getByText("Reps must be at least 1")).toBeTruthy();
+    expect(screen.getByRole("textbox", { name: "Reps, set 1" })).toBeTruthy();
+  });
+
   test("shows an error when saving fails", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.mocked(finishWorkout).mockRejectedValue(new Error("offline"));

@@ -94,6 +94,10 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
 
   function handleEdit(id: string) {
     if (id === openId && isEditing) {
+      if (isOpenCardInvalid()) {
+        setShowErrors(true);
+        return;
+      }
       setIsEditing(false);
       return;
     }
