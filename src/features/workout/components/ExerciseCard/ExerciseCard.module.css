@@ -44,6 +44,10 @@
   color: var(--color-text-secondary);
 }
 
+.toggle:active {
+  background: var(--color-pressed);
+}
+
 .title {
   display: block;
   font-size: var(--font-size-lg);
@@ -79,6 +83,10 @@
 }
 
 @media (hover: hover) {
+  .toggle:hover:not(:active) {
+    background: var(--color-hover);
+  }
+
   .iconButton:hover:not(:active) {
     background: var(--color-hover);
   }
