@@ -58,11 +58,11 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
   const [step, setStep] = useState<WorkoutStep>("working");
   const [error, setError] = useState("");
   const [showErrors, setShowErrors] = useState(false);
-  const emptyExercise = exercises.find((exercise) => exercise.name === "");
+  const invalidExercise = exercises.find(hasExerciseErrors);
   const [openId, setOpenId] = useState<string | null>(
-    (emptyExercise ?? exercises[0])?.id ?? null,
+    (invalidExercise ?? exercises[0])?.id ?? null,
   );
-  const [isEditing, setIsEditing] = useState(Boolean(emptyExercise));
+  const [isEditing, setIsEditing] = useState(Boolean(invalidExercise));
 
   function changeExercises(
     change: (current: WorkoutExercise[]) => WorkoutExercise[],

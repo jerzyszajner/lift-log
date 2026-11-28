@@ -155,6 +155,38 @@ describe("WorkoutSession", () => {
     ).toBe(true);
   });
 
+  test("opens a restored exercise with an invalid set in editing", () => {
+    localStorage.setItem(
+      "lift-log:draft:abc123:day1",
+      JSON.stringify({
+        date: "2026-11-18",
+        exercises: [
+          {
+            id: "plan-0",
+            name: "Bench press",
+            sets: [{ reps: 10, weight: 50, done: true }],
+          },
+          {
+            id: "plan-1",
+            name: "Squat",
+            sets: [{ reps: 0, weight: 100, done: false }],
+          },
+        ],
+      }),
+    );
+
+    render(
+      <MemoryRouter>
+        <WorkoutSession day={dayWithTwoExercises} />
+      </MemoryRouter>,
+    );
+
+    expect(
+      screen.getByRole<HTMLInputElement>("textbox", { name: "Exercise name" })
+        .value,
+    ).toBe("Squat");
+  });
+
   test("forgets a restored draft after undoing the change", async () => {
     const { unmount } = render(
       <MemoryRouter>
