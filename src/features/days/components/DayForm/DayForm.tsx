@@ -29,7 +29,7 @@ export function DayForm({
     register,
     control,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, isDirty },
   } = useForm<DayFormValues>({
     resolver: zodResolver(dayFormSchema),
     defaultValues: { name: "", weekday: 1, ...defaultValues },
@@ -68,7 +68,7 @@ export function DayForm({
             {submitError && (
               <ErrorMessage role="alert">{submitError}</ErrorMessage>
             )}
-            <Button type="submit" disabled={isSubmitting}>
+            <Button type="submit" disabled={isSubmitting || !isDirty}>
               Save day
             </Button>
           </>
