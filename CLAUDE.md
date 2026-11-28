@@ -42,7 +42,7 @@ Data fetching: Firestore `onSnapshot` is called only in `services/`, in one `sub
 - A day is a named workout (for example `Chest and biceps`) with a `weekday` number, 1 to 7, Monday is 1. Two days may share a weekday (no validation). `subscribeToDays` sorts with one `orderBy("weekday")`, nothing sorts in the pages. Changing the weekday of a day moves it in the list by itself (`onSnapshot`). The date stays only in logs and History, `weekday` is a plan field.
 - A log keeps its own copy of names and sets, so changing the plan never changes history.
 - The day screen (`/workout/:dayId`) is the only place where exercises and sets are edited. The plan is always the whole screen as saved (every exercise and set, without `done`). There is no "only today" mode and no separate "last time" view. `Edit day` changes only the name and the weekday.
-- Unsaved changes on the day screen are kept as a draft in `localStorage` (one per user and day). The draft comes back without asking, only on the same date, and is cleared after a save or `Leave`.
+- Unsaved changes on the day screen are kept as a draft in `localStorage` (one per user and day). The draft comes back without asking, only on the same date, and is cleared after a save. Leaving the day screen keeps it.
 - The bottom button saves the day screen: with no done set it is `Save plan` (writes the exercises to the day), with done sets it is `Finish workout` (writes the log and the day in one `writeBatch`). A new day opens the day screen with one empty exercise.
 - Exercise cards on the day screen are an accordion: one card is open at a time, opening another closes the previous one. A new exercise opens in edit mode.
 - The pencil sits in the card header, also on a collapsed card. Tapping it opens the card in edit mode.
@@ -73,7 +73,7 @@ Data fetching: Firestore `onSnapshot` is called only in `services/`, in one `sub
 - Top left of every sub screen: a back arrow with the name of the screen it returns to (`‹ Days`, `‹ History`), as a `<Link>`.
 - Bottom of the screen: the one main action, full width, in thumb reach (`Save day`, `Save plan`, `Finish workout`). A secondary action sits next to it only when it is safe.
 - Destructive actions are never beside the main one and ask for confirmation. The main action is always the lowest button. `Delete day` is a `dangerSecondary` button in the bottom bar, above `Save day`; tapping it turns the bottom bar into "Delete this day?" with `Cancel` and a red `Delete`. `Delete account` lives in the content. Removing an exercise or a set on the day screen needs no confirmation, because nothing is saved before the bottom button.
-- Leaving the day screen or a day form with unsaved changes asks "Leave without saving?". Screens with the tab bar have no back arrow.
+- Leaving a day form (`Add day`, `Edit day`) with unsaved changes asks "Leave without saving?". The day screen does not ask, its draft stays. Screens with the tab bar have no back arrow.
 
 ## Accessibility
 
