@@ -128,6 +128,7 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
   const allSets = exercises.flatMap((exercise) => exercise.sets);
   const doneCount = allSets.filter((set) => set.done).length;
   const isDirty = JSON.stringify(exercises) !== JSON.stringify(initialExercises);
+  const hasNothingToSave = doneCount === 0 && !isDirty;
   const exerciseErrors = showErrors ? getExerciseErrors(exercises) : null;
 
   useEffect(() => {
@@ -247,7 +248,10 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
         {(step === "working" || step === "saving") && (
           <>
             {error && <ErrorMessage role="alert">{error}</ErrorMessage>}
-            <Button disabled={step === "saving"} onClick={handleSave}>
+            <Button
+              disabled={step === "saving" || hasNothingToSave}
+              onClick={handleSave}
+            >
               {doneCount === 0 ? "Save plan" : "Finish workout"}
             </Button>
           </>

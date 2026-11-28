@@ -106,14 +106,38 @@ describe("WorkoutSession", () => {
       </MemoryRouter>,
     );
 
+    await userEvent.click(
+      screen.getByRole("button", { name: "Edit exercise 1" }),
+    );
+    await userEvent.type(
+      screen.getByRole("textbox", { name: "Weight, set 1" }),
+      "70",
+    );
     await userEvent.click(screen.getByRole("button", { name: "Save plan" }));
 
-    expect(updateExercises).toHaveBeenCalledWith(
-      "abc123",
-      "day1",
-      day.exercises,
-    );
+    expect(updateExercises).toHaveBeenCalledWith("abc123", "day1", [
+      {
+        name: "Bench press",
+        sets: [
+          { reps: 10, weight: 70 },
+          { reps: 8, weight: 60 },
+        ],
+      },
+    ]);
     expect(finishWorkout).not.toHaveBeenCalled();
+  });
+
+  test("disables Save plan without changes", () => {
+    render(
+      <MemoryRouter>
+        <WorkoutSession day={day} />
+      </MemoryRouter>,
+    );
+
+    expect(
+      screen.getByRole<HTMLButtonElement>("button", { name: "Save plan" })
+        .disabled,
+    ).toBe(true);
   });
 
   test("restores unsaved changes after a remount", async () => {
