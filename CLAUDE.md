@@ -28,7 +28,7 @@ Data fetching: Firestore `onSnapshot` is called only in `services/`, in one `sub
 - Component and file share one name, PascalCase. Pages end with `Page` and live in their own folder (`pages/DaysPage/DaysPage.tsx`). JSX files are `.tsx`, the rest `.ts`.
 - Every component lives in its own folder with the same name (`Button/Button.tsx`), together with its `.module.css` and test. Hooks, services, schemas and utils are not components: they stay in their type folders, with the test next to the file.
 - Router in Declarative mode (`BrowserRouter`, `Routes`, `Route`), imported from `react-router`. Protected and public routes are nested layout routes with `<Outlet />`, not wrappers around each route.
-- Imports: external packages first, then project files (`../` before `./`), then `import type`, then styles. No blank lines between imports, the whole block is one group.
+- Imports: external packages first, then project files (`@/` before `./`), then `import type`, then styles. No blank lines between imports, the whole block is one group. A path outside the file's own folder uses the `@/` alias (`@/utils/removeAt`), never `../`.
 - Folders: `features/<name>/` (auth, days, workout) hold their own components, hooks, services and schemas. `components/` holds parts used by more than one feature or page (`Button`, `SetRow`, `ScreenHeader`). Pages stay thin and only compose.
 - Types come from zod schemas (`z.infer`), not written twice.
 - Props stay short. Logic for an event sits above `return` in a named handler (`handleAddSet`). A prop gets the handler, or a one-line arrow that calls one (`onRemove={() => handleRemoveSet(index)}`). Building new data (`map`, `filter`, spread) never happens inside a prop. Rendering a list with `map` in JSX is fine.
