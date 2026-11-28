@@ -29,7 +29,16 @@ export function subscribeToDays(
 ) {
   return onSnapshot(
     query(collection(db, "users", uid, "days"), orderBy("weekday")),
-    (snapshot) => onData(snapshot.docs.map(toDay)),
+    (snapshot) => {
+      let days: Day[];
+      try {
+        days = snapshot.docs.map(toDay);
+      } catch (err) {
+        onError(err as Error);
+        return;
+      }
+      onData(days);
+    },
     onError,
   );
 }
