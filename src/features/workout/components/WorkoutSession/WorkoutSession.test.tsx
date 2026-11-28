@@ -155,6 +155,29 @@ describe("WorkoutSession", () => {
     ).toBe(true);
   });
 
+  test("forgets a restored draft after undoing the change", async () => {
+    const { unmount } = render(
+      <MemoryRouter>
+        <WorkoutSession day={day} />
+      </MemoryRouter>,
+    );
+    await userEvent.click(
+      screen.getByRole("checkbox", { name: "Done, set 1" }),
+    );
+    unmount();
+
+    render(
+      <MemoryRouter>
+        <WorkoutSession day={day} />
+      </MemoryRouter>,
+    );
+    await userEvent.click(
+      screen.getByRole("checkbox", { name: "Done, set 1" }),
+    );
+
+    expect(localStorage.length).toBe(0);
+  });
+
   test("forgets unsaved changes after leaving", async () => {
     render(
       <MemoryRouter>

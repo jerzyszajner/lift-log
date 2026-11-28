@@ -4,9 +4,9 @@ import type { WorkoutExercise } from "../schemas/workoutSchemas";
 
 export function createWorkout(plan: DayExercise[]): WorkoutExercise[] {
   if (plan.length === 0) return [createWorkoutExercise()];
-  return plan.map((exercise) => ({
-    ...exercise,
-    id: crypto.randomUUID(),
+  return plan.map((exercise, index) => ({
+    id: `plan-${index}`,
+    name: exercise.name,
     sets: exercise.sets.map((set) => ({ ...set, done: false })),
   }));
 }
