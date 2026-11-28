@@ -73,7 +73,7 @@ Data fetching: Firestore `onSnapshot` is called only in `services/`, in one `sub
 - Top left of every sub screen: a back arrow with the name of the screen it returns to (`‹ Days`, `‹ History`), as a `<Link>`.
 - Bottom of the screen: the one main action, full width, in thumb reach (`Save day`, `Save plan`, `Finish workout`). A secondary action sits next to it only when it is safe.
 - Destructive actions are never beside the main one and ask for confirmation. The main action is always the lowest button. `Delete day` is a `dangerSecondary` button in the bottom bar, above `Save day`; tapping it turns the bottom bar into "Delete this day?" with `Cancel` and a red `Delete`. `Delete account` lives in the content. Removing an exercise or a set on the day screen needs no confirmation, because nothing is saved before the bottom button.
-- Leaving a day form (`Add day`, `Edit day`) with unsaved changes asks "Leave without saving?". The day screen does not ask, its draft stays. Screens with the tab bar have no back arrow.
+- No screen asks before leaving. The day screen keeps a draft, day forms (`Add day`, `Edit day`) drop unsaved changes. Screens with the tab bar have no back arrow.
 
 ## Accessibility
 
