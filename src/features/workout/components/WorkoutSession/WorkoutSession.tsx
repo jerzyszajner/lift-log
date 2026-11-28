@@ -183,7 +183,6 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
   }
 
   function handleSave() {
-    const invalidExercise = exercises.find(hasExerciseErrors);
     if (invalidExercise) {
       setShowErrors(true);
       setOpenId(invalidExercise.id);
