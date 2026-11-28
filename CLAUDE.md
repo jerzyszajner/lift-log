@@ -55,6 +55,7 @@ Data fetching: Firestore `onSnapshot` is called only in `services/`, in one `sub
 
 - A `Field` component (label, control, error) builds `id`, `aria-invalid`, `aria-describedby` and `role="alert"` once, with `useId()`. Do not repeat these by hand per field.
 - Validation runs on submit (default react-hook-form mode), then live. Not `onBlur`.
+- A save button stays disabled while nothing changed.
 - A field error shows right under its field (`Field` renders it) and the field gets a red border. An error that belongs to no single field (wrong email or password at login) shows as one message above the submit button. Login never says which of email or password was wrong. Messages are our own text, mapped from the error code (`getAuthErrorMessage`).
 - Reps and kg are `type="text"` with `inputMode="numeric"` (digits only). A decimal kg value (for example 12.5) comes only from the `+` and `-` buttons. Not `type="number"`, no wheel picker.
 - Focus selects the whole value. An empty field becomes `0` (no restoring of the previous value, no local text state). Zod checks the ranges.
