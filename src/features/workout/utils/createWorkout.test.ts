@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
-import type { DayExercise } from "@/features/days/schemas/daysSchemas";
 import { createWorkout } from "./createWorkout";
+import type { DayExercise } from "@/features/days/schemas/daysSchemas";
 
 const plan: DayExercise[] = [
   {
