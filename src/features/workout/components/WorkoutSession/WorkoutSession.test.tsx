@@ -59,6 +59,7 @@ async function finishFirstSet() {
 
 describe("WorkoutSession", () => {
   beforeEach(() => {
+    localStorage.clear();
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date(2026, 10, 18));
     vi.mocked(useAuth).mockReturnValue({
@@ -129,6 +130,44 @@ describe("WorkoutSession", () => {
     await userEvent.click(screen.getByRole("link", { name: "Days" }));
 
     expect(screen.getByText("Leave without saving?")).toBeTruthy();
+  });
+
+  test("restores unsaved changes after a remount", async () => {
+    const { unmount } = render(
+      <MemoryRouter>
+        <WorkoutSession day={day} />
+      </MemoryRouter>,
+    );
+    await userEvent.click(
+      screen.getByRole("checkbox", { name: "Done, set 1" }),
+    );
+    unmount();
+
+    render(
+      <MemoryRouter>
+        <WorkoutSession day={day} />
+      </MemoryRouter>,
+    );
+
+    expect(
+      screen.getByRole<HTMLInputElement>("checkbox", { name: "Done, set 1" })
+        .checked,
+    ).toBe(true);
+  });
+
+  test("forgets unsaved changes after leaving", async () => {
+    render(
+      <MemoryRouter>
+        <WorkoutSession day={day} />
+      </MemoryRouter>,
+    );
+    await userEvent.click(
+      screen.getByRole("checkbox", { name: "Done, set 1" }),
+    );
+    await userEvent.click(screen.getByRole("link", { name: "Days" }));
+    await userEvent.click(screen.getByRole("button", { name: "Leave" }));
+
+    expect(localStorage.length).toBe(0);
   });
 
   test("does not save an exercise without a name", async () => {

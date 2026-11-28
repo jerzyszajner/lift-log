@@ -13,7 +13,11 @@ import { removeAt } from "../../../../utils/removeAt";
 import { updateAt } from "../../../../utils/updateAt";
 import { useAuth } from "../../../auth/hooks/useAuth";
 import { updateExercises } from "../../../days/services/daysService";
-import { clearDraft, saveDraft } from "../../services/draftStorage";
+import {
+  clearDraft,
+  loadDraft,
+  saveDraft,
+} from "../../services/draftStorage";
 import { finishWorkout } from "../../services/workoutService";
 import { createWorkout } from "../../utils/createWorkout";
 import { createWorkoutExercise } from "../../utils/createWorkoutExercise";
@@ -45,16 +49,18 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
   const navigate = useNavigate();
 
   const [date] = useState(() => new Date());
+  const today = formatDate(date);
   const [initialExercises] = useState(() => createWorkout(day.exercises));
-  const [exercises, setExercises] = useState(initialExercises);
+  const [exercises, setExercises] = useState(() => {
+    const draft = user ? loadDraft(user.uid, day.id, today) : null;
+    return draft ?? initialExercises;
+  });
   const [step, setStep] = useState<WorkoutStep>("working");
   const [error, setError] = useState("");
   const [showErrors, setShowErrors] = useState(false);
-  const emptyExercise = initialExercises.find(
-    (exercise) => exercise.name === "",
-  );
+  const emptyExercise = exercises.find((exercise) => exercise.name === "");
   const [openId, setOpenId] = useState<string | null>(
-    (emptyExercise ?? initialExercises[0])?.id ?? null,
+    (emptyExercise ?? exercises[0])?.id ?? null,
   );
   const [isEditing, setIsEditing] = useState(Boolean(emptyExercise));
 
@@ -129,7 +135,6 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
   const doneCount = allSets.filter((set) => set.done).length;
   const isDirty = JSON.stringify(exercises) !== JSON.stringify(initialExercises);
   const exerciseErrors = showErrors ? getExerciseErrors(exercises) : null;
-  const today = formatDate(date);
 
   useEffect(() => {
     if (!user) return;
