@@ -42,6 +42,21 @@ describe("workoutDraftSchema", () => {
     expect(workoutDraftSchema.parse(validDraft)).toEqual(validDraft);
   });
 
+  test("keeps unfinished values as they are", () => {
+    const draft = {
+      ...validDraft,
+      exercises: [
+        {
+          id: "a2",
+          name: "Bench ",
+          sets: [{ reps: 0, weight: 0, done: false }],
+        },
+        { id: "a3", name: "", sets: [{ reps: 10, weight: 0, done: false }] },
+      ],
+    };
+    expect(workoutDraftSchema.parse(draft)).toEqual(draft);
+  });
+
   test("rejects a set without done", () => {
     const draft = {
       ...validDraft,

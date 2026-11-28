@@ -19,7 +19,15 @@ export type WorkoutExercise = z.infer<typeof workoutExerciseSchema>;
 
 export const workoutDraftSchema = z.object({
   date: z.iso.date(),
-  exercises: z.array(workoutExerciseSchema),
+  exercises: z.array(
+    z.object({
+      id: z.string(),
+      name: z.string(),
+      sets: z.array(
+        z.object({ reps: z.number(), weight: z.number(), done: z.boolean() }),
+      ),
+    }),
+  ),
 });
 
 export type WorkoutDraft = z.infer<typeof workoutDraftSchema>;
