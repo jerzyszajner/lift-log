@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, test, vi } from "vitest";
 import { ExerciseCard } from "./ExerciseCard";
-import type { WorkoutExercise } from "../../schemas/workoutSchemas";
+import type { WorkoutExercise } from "@/features/workout/schemas/workoutSchemas";
 
 const exercise: WorkoutExercise = {
   id: "1",

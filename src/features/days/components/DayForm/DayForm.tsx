@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button } from "../../../../components/Button/Button";
-import { ErrorMessage } from "../../../../components/ErrorMessage/ErrorMessage";
-import { Field } from "../../../../components/Field/Field";
-import { Input } from "../../../../components/Input/Input";
-import { dayFormSchema } from "../../schemas/daysSchemas";
-import { WeekdayPicker } from "../WeekdayPicker/WeekdayPicker";
+import { Button } from "@/components/Button/Button";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
+import { Field } from "@/components/Field/Field";
+import { Input } from "@/components/Input/Input";
+import { dayFormSchema } from "@/features/days/schemas/daysSchemas";
+import { WeekdayPicker } from "@/features/days/components/WeekdayPicker/WeekdayPicker";
 import type { ReactNode } from "react";
-import type { DayFormValues } from "../../schemas/daysSchemas";
+import type { DayFormValues } from "@/features/days/schemas/daysSchemas";
 import styles from "./DayForm.module.css";
 
 type DayFormProps = {

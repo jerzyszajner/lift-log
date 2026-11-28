@@ -8,15 +8,15 @@ import {
   query,
   updateDoc,
 } from "firebase/firestore";
-import { db } from "../../../services/firebase";
-import { daySchema } from "../schemas/daysSchemas";
+import { db } from "@/services/firebase";
+import { daySchema } from "@/features/days/schemas/daysSchemas";
 import type { QueryDocumentSnapshot } from "firebase/firestore";
 import type {
   DayExercise,
   DayFormValues,
   Day,
   DayData,
-} from "../schemas/daysSchemas";
+} from "@/features/days/schemas/daysSchemas";
 
 export function toDay(snapshot: QueryDocumentSnapshot): Day {
   return { id: snapshot.id, ...daySchema.parse(snapshot.data()) };

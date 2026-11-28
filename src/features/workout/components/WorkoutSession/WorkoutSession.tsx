@@ -1,35 +1,35 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-import { BackLink } from "../../../../components/BackLink/BackLink";
-import { Button } from "../../../../components/Button/Button";
-import { ButtonLink } from "../../../../components/ButtonLink/ButtonLink";
-import { ConfirmBar } from "../../../../components/ConfirmBar/ConfirmBar";
-import { ErrorMessage } from "../../../../components/ErrorMessage/ErrorMessage";
-import { ScreenHeader } from "../../../../components/ScreenHeader/ScreenHeader";
-import { formatDate } from "../../../../utils/formatDate";
-import { formatShortDate } from "../../../../utils/formatShortDate";
-import { insertAt } from "../../../../utils/insertAt";
-import { removeAt } from "../../../../utils/removeAt";
-import { updateAt } from "../../../../utils/updateAt";
-import { useAuth } from "../../../auth/hooks/useAuth";
-import { updateExercises } from "../../../days/services/daysService";
+import { BackLink } from "@/components/BackLink/BackLink";
+import { Button } from "@/components/Button/Button";
+import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
+import { ConfirmBar } from "@/components/ConfirmBar/ConfirmBar";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
+import { ScreenHeader } from "@/components/ScreenHeader/ScreenHeader";
+import { formatDate } from "@/utils/formatDate";
+import { formatShortDate } from "@/utils/formatShortDate";
+import { insertAt } from "@/utils/insertAt";
+import { removeAt } from "@/utils/removeAt";
+import { updateAt } from "@/utils/updateAt";
+import { useAuth } from "@/features/auth/hooks/useAuth";
+import { updateExercises } from "@/features/days/services/daysService";
 import {
   clearDraft,
   loadDraft,
   saveDraft,
-} from "../../services/draftStorage";
-import { finishWorkout } from "../../services/workoutService";
-import { createWorkout } from "../../utils/createWorkout";
-import { createWorkoutExercise } from "../../utils/createWorkoutExercise";
-import { formatSets } from "../../utils/formatSets";
-import { getDoneExercises } from "../../utils/getDoneExercises";
-import { getExerciseErrors } from "../../utils/getExerciseErrors";
-import { getPlanExercises } from "../../utils/getPlanExercises";
-import { hasExerciseErrors } from "../../utils/hasExerciseErrors";
-import { ExerciseCard } from "../ExerciseCard/ExerciseCard";
-import { WorkoutProgress } from "../WorkoutProgress/WorkoutProgress";
-import type { Day } from "../../../days/schemas/daysSchemas";
-import type { WorkoutExercise } from "../../schemas/workoutSchemas";
+} from "@/features/workout/services/draftStorage";
+import { finishWorkout } from "@/features/workout/services/workoutService";
+import { createWorkout } from "@/features/workout/utils/createWorkout";
+import { createWorkoutExercise } from "@/features/workout/utils/createWorkoutExercise";
+import { formatSets } from "@/features/workout/utils/formatSets";
+import { getDoneExercises } from "@/features/workout/utils/getDoneExercises";
+import { getExerciseErrors } from "@/features/workout/utils/getExerciseErrors";
+import { getPlanExercises } from "@/features/workout/utils/getPlanExercises";
+import { hasExerciseErrors } from "@/features/workout/utils/hasExerciseErrors";
+import { ExerciseCard } from "@/features/workout/components/ExerciseCard/ExerciseCard";
+import { WorkoutProgress } from "@/features/workout/components/WorkoutProgress/WorkoutProgress";
+import type { Day } from "@/features/days/schemas/daysSchemas";
+import type { WorkoutExercise } from "@/features/workout/schemas/workoutSchemas";
 import styles from "./WorkoutSession.module.css";
 
 type WorkoutStep = "working" | "confirming" | "saving" | "finished";
@@ -127,7 +127,8 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
   const canRemoveExercise = exercises.length > 1;
   const allSets = exercises.flatMap((exercise) => exercise.sets);
   const doneCount = allSets.filter((set) => set.done).length;
-  const isDirty = JSON.stringify(exercises) !== JSON.stringify(initialExercises);
+  const isDirty =
+    JSON.stringify(exercises) !== JSON.stringify(initialExercises);
   const hasNothingToSave = doneCount === 0 && !isDirty;
   const exerciseErrors = showErrors ? getExerciseErrors(exercises) : null;
 
@@ -218,10 +219,7 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
   return (
     <main className={styles.page}>
       <div className={styles.top}>
-        <ScreenHeader
-          title={day.name}
-          back={<BackLink to="/" label="Days" />}
-        >
+        <ScreenHeader title={day.name} back={<BackLink to="/" label="Days" />}>
           <p className={styles.date}>{formatShortDate(date)}</p>
         </ScreenHeader>
         <WorkoutProgress done={doneCount} total={allSets.length} />

@@ -1,4 +1,4 @@
-import { formatSets } from "../../utils/formatSets";
+import { formatSets } from "@/features/workout/utils/formatSets";
 import styles from "./WorkoutProgress.module.css";
 
 type WorkoutProgressProps = {

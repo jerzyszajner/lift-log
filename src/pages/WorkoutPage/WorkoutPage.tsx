@@ -1,9 +1,9 @@
 import { useParams } from "react-router";
-import { BackLink } from "../../components/BackLink/BackLink";
-import { ErrorMessage } from "../../components/ErrorMessage/ErrorMessage";
-import { ScreenHeader } from "../../components/ScreenHeader/ScreenHeader";
-import { useDays } from "../../features/days/hooks/useDays";
-import { WorkoutSession } from "../../features/workout/components/WorkoutSession/WorkoutSession";
+import { BackLink } from "@/components/BackLink/BackLink";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
+import { ScreenHeader } from "@/components/ScreenHeader/ScreenHeader";
+import { useDays } from "@/features/days/hooks/useDays";
+import { WorkoutSession } from "@/features/workout/components/WorkoutSession/WorkoutSession";
 import styles from "./WorkoutPage.module.css";
 
 export function WorkoutPage() {

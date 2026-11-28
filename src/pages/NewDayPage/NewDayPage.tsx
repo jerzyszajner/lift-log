@@ -1,10 +1,10 @@
 import { useNavigate } from "react-router";
-import { BackLink } from "../../components/BackLink/BackLink";
-import { ScreenHeader } from "../../components/ScreenHeader/ScreenHeader";
-import { useAuth } from "../../features/auth/hooks/useAuth";
-import { DayForm } from "../../features/days/components/DayForm/DayForm";
-import { addDay } from "../../features/days/services/daysService";
-import type { DayFormValues } from "../../features/days/schemas/daysSchemas";
+import { BackLink } from "@/components/BackLink/BackLink";
+import { ScreenHeader } from "@/components/ScreenHeader/ScreenHeader";
+import { useAuth } from "@/features/auth/hooks/useAuth";
+import { DayForm } from "@/features/days/components/DayForm/DayForm";
+import { addDay } from "@/features/days/services/daysService";
+import type { DayFormValues } from "@/features/days/schemas/daysSchemas";
 import styles from "./NewDayPage.module.css";
 
 export function NewDayPage() {

@@ -2,18 +2,20 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { useAuth } from "../../../auth/hooks/useAuth";
-import { updateExercises } from "../../../days/services/daysService";
-import { finishWorkout } from "../../services/workoutService";
+import { useAuth } from "@/features/auth/hooks/useAuth";
+import { updateExercises } from "@/features/days/services/daysService";
+import { finishWorkout } from "@/features/workout/services/workoutService";
 import { WorkoutSession } from "./WorkoutSession";
 import type { User } from "firebase/auth";
-import type { Day } from "../../../days/schemas/daysSchemas";
+import type { Day } from "@/features/days/schemas/daysSchemas";
 
-vi.mock("../../../auth/hooks/useAuth");
-vi.mock("../../../days/services/daysService", () => ({
+vi.mock("@/features/auth/hooks/useAuth");
+vi.mock("@/features/days/services/daysService", () => ({
   updateExercises: vi.fn(),
 }));
-vi.mock("../../services/workoutService", () => ({ finishWorkout: vi.fn() }));
+vi.mock("@/features/workout/services/workoutService", () => ({
+  finishWorkout: vi.fn(),
+}));
 
 const day: Day = {
   id: "day1",

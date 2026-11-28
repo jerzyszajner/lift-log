@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from "react-router";
-import { useAuth } from "../../hooks/useAuth";
+import { useAuth } from "@/features/auth/hooks/useAuth";
 
 export function PublicRoute() {
   const { user, isLoading } = useAuth();

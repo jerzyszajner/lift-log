@@ -1,7 +1,7 @@
-import { Button } from "../../components/Button/Button";
-import { ScreenHeader } from "../../components/ScreenHeader/ScreenHeader";
-import { useAuth } from "../../features/auth/hooks/useAuth";
-import { logOut } from "../../features/auth/services/authService";
+import { Button } from "@/components/Button/Button";
+import { ScreenHeader } from "@/components/ScreenHeader/ScreenHeader";
+import { useAuth } from "@/features/auth/hooks/useAuth";
+import { logOut } from "@/features/auth/services/authService";
 import styles from "./AccountPage.module.css";
 
 export function AccountPage() {

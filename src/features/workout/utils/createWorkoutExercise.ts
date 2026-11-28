@@ -1,5 +1,5 @@
-import { defaultSet } from "../../days/schemas/daysSchemas";
-import type { WorkoutExercise } from "../schemas/workoutSchemas";
+import { defaultSet } from "@/features/days/schemas/daysSchemas";
+import type { WorkoutExercise } from "@/features/workout/schemas/workoutSchemas";
 
 export function createWorkoutExercise(): WorkoutExercise {
   return {

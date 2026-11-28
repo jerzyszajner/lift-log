@@ -1,7 +1,7 @@
 import { collection, doc, writeBatch } from "firebase/firestore";
-import { db } from "../../../services/firebase";
-import type { DayExercise } from "../../days/schemas/daysSchemas";
-import type { LogData } from "../schemas/workoutSchemas";
+import { db } from "@/services/firebase";
+import type { DayExercise } from "@/features/days/schemas/daysSchemas";
+import type { LogData } from "@/features/workout/schemas/workoutSchemas";
 
 export function finishWorkout(
   uid: string,

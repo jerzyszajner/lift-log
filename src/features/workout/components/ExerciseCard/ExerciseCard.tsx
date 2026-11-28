@@ -6,16 +6,19 @@ import {
   Plus,
   Trash,
 } from "lucide-react";
-import { Button } from "../../../../components/Button/Button";
-import { Field } from "../../../../components/Field/Field";
-import { Input } from "../../../../components/Input/Input";
-import { SetRow } from "../../../../components/SetRow/SetRow";
-import { SetRowLabels } from "../../../../components/SetRowLabels/SetRowLabels";
-import { removeAt } from "../../../../utils/removeAt";
-import { updateAt } from "../../../../utils/updateAt";
-import { defaultSet } from "../../../days/schemas/daysSchemas";
-import { formatSets } from "../../utils/formatSets";
-import type { WorkoutExercise, WorkoutSet } from "../../schemas/workoutSchemas";
+import { Button } from "@/components/Button/Button";
+import { Field } from "@/components/Field/Field";
+import { Input } from "@/components/Input/Input";
+import { SetRow } from "@/components/SetRow/SetRow";
+import { SetRowLabels } from "@/components/SetRowLabels/SetRowLabels";
+import { removeAt } from "@/utils/removeAt";
+import { updateAt } from "@/utils/updateAt";
+import { defaultSet } from "@/features/days/schemas/daysSchemas";
+import { formatSets } from "@/features/workout/utils/formatSets";
+import type {
+  WorkoutExercise,
+  WorkoutSet,
+} from "@/features/workout/schemas/workoutSchemas";
 import styles from "./ExerciseCard.module.css";
 
 type ExerciseCardProps = {

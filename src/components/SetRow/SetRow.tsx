@@ -1,8 +1,8 @@
 import { Minus, Plus, X } from "lucide-react";
 import { useId } from "react";
-import { getNextWeight } from "../../utils/getNextWeight";
-import { parseDigits } from "../../utils/parseDigits";
-import { ErrorMessage } from "../ErrorMessage/ErrorMessage";
+import { getNextWeight } from "@/utils/getNextWeight";
+import { parseDigits } from "@/utils/parseDigits";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
 import styles from "./SetRow.module.css";
 
 type SetRowProps = {

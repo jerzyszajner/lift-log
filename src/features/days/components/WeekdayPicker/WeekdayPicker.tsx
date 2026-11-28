@@ -1,4 +1,4 @@
-import { getWeekdayLabel } from "../../utils/getWeekdayLabel";
+import { getWeekdayLabel } from "@/features/days/utils/getWeekdayLabel";
 import styles from "./WeekdayPicker.module.css";
 
 const weekdays = [1, 2, 3, 4, 5, 6, 7];

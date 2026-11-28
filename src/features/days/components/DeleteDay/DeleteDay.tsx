@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ConfirmBar } from "../../../../components/ConfirmBar/ConfirmBar";
-import { ErrorMessage } from "../../../../components/ErrorMessage/ErrorMessage";
+import { ConfirmBar } from "@/components/ConfirmBar/ConfirmBar";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
 
 type DeleteDayProps = {
   onCancel: () => void;

@@ -1,6 +1,6 @@
 import { createWorkoutExercise } from "./createWorkoutExercise";
-import type { DayExercise } from "../../days/schemas/daysSchemas";
-import type { WorkoutExercise } from "../schemas/workoutSchemas";
+import type { DayExercise } from "@/features/days/schemas/daysSchemas";
+import type { WorkoutExercise } from "@/features/workout/schemas/workoutSchemas";
 
 export function createWorkout(plan: DayExercise[]): WorkoutExercise[] {
   if (plan.length === 0) return [{ ...createWorkoutExercise(), id: "plan-0" }];

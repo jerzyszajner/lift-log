@@ -1,5 +1,5 @@
-import type { DayExercise } from "../../days/schemas/daysSchemas";
-import type { WorkoutExercise } from "../schemas/workoutSchemas";
+import type { DayExercise } from "@/features/days/schemas/daysSchemas";
+import type { WorkoutExercise } from "@/features/workout/schemas/workoutSchemas";
 
 export function getDoneExercises(workout: WorkoutExercise[]): DayExercise[] {
   return workout

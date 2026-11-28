@@ -1,10 +1,10 @@
 import { useParams } from "react-router";
-import { BackLink } from "../../components/BackLink/BackLink";
-import { ErrorMessage } from "../../components/ErrorMessage/ErrorMessage";
-import { ScreenHeader } from "../../components/ScreenHeader/ScreenHeader";
-import { LogExercise } from "../../features/history/components/LogExercise/LogExercise";
-import { useLogs } from "../../features/history/hooks/useLogs";
-import { formatLogDate } from "../../features/history/utils/formatLogDate";
+import { BackLink } from "@/components/BackLink/BackLink";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
+import { ScreenHeader } from "@/components/ScreenHeader/ScreenHeader";
+import { LogExercise } from "@/features/history/components/LogExercise/LogExercise";
+import { useLogs } from "@/features/history/hooks/useLogs";
+import { formatLogDate } from "@/features/history/utils/formatLogDate";
 import styles from "./HistoryDetailPage.module.css";
 
 export function HistoryDetailPage() {

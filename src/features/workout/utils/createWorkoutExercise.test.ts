@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { defaultSet } from "../../days/schemas/daysSchemas";
+import { defaultSet } from "@/features/days/schemas/daysSchemas";
 import { createWorkoutExercise } from "./createWorkoutExercise";
 
 describe("createWorkoutExercise", () => {

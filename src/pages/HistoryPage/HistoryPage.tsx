@@ -1,7 +1,7 @@
-import { ErrorMessage } from "../../components/ErrorMessage/ErrorMessage";
-import { ScreenHeader } from "../../components/ScreenHeader/ScreenHeader";
-import { LogList } from "../../features/history/components/LogList/LogList";
-import { useLogs } from "../../features/history/hooks/useLogs";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
+import { ScreenHeader } from "@/components/ScreenHeader/ScreenHeader";
+import { LogList } from "@/features/history/components/LogList/LogList";
+import { useLogs } from "@/features/history/hooks/useLogs";
 import styles from "./HistoryPage.module.css";
 
 export function HistoryPage() {

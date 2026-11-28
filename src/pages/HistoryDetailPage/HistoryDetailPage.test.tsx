@@ -1,11 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { beforeEach, describe, expect, test, vi } from "vitest";
-import { useLogs } from "../../features/history/hooks/useLogs";
+import { useLogs } from "@/features/history/hooks/useLogs";
 import { HistoryDetailPage } from "./HistoryDetailPage";
-import type { Log } from "../../features/workout/schemas/workoutSchemas";
+import type { Log } from "@/features/workout/schemas/workoutSchemas";
 
-vi.mock("../../features/history/hooks/useLogs");
+vi.mock("@/features/history/hooks/useLogs");
 
 const log: Log = {
   id: "abc",

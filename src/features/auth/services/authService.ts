@@ -4,7 +4,7 @@ import {
   signInWithEmailAndPassword,
   signOut,
 } from "firebase/auth";
-import { auth } from "../../../services/firebase";
+import { auth } from "@/services/firebase";
 import type { User } from "firebase/auth";
 
 export function subscribeToAuthChanges(callback: (user: User | null) => void) {

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { getDoneExercises } from "./getDoneExercises";
-import type { WorkoutExercise } from "../schemas/workoutSchemas";
+import type { WorkoutExercise } from "@/features/workout/schemas/workoutSchemas";
 
 describe("getDoneExercises", () => {
   test("keeps only done sets without the done field", () => {

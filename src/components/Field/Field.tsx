@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { ErrorMessage } from "../ErrorMessage/ErrorMessage";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
 import type { ReactNode } from "react";
 import styles from "./Field.module.css";
 

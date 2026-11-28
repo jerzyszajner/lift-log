@@ -5,10 +5,10 @@ import {
   orderBy,
   query,
 } from "firebase/firestore";
-import { db } from "../../../services/firebase";
-import { logSchema } from "../../workout/schemas/workoutSchemas";
+import { db } from "@/services/firebase";
+import { logSchema } from "@/features/workout/schemas/workoutSchemas";
 import type { QueryDocumentSnapshot } from "firebase/firestore";
-import type { Log } from "../../workout/schemas/workoutSchemas";
+import type { Log } from "@/features/workout/schemas/workoutSchemas";
 
 export function toLog(snapshot: QueryDocumentSnapshot): Log {
   return { id: snapshot.id, ...logSchema.parse(snapshot.data()) };

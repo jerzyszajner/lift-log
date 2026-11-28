@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import { BackLink } from "../../components/BackLink/BackLink";
-import { Button } from "../../components/Button/Button";
-import { ErrorMessage } from "../../components/ErrorMessage/ErrorMessage";
-import { ScreenHeader } from "../../components/ScreenHeader/ScreenHeader";
-import { useAuth } from "../../features/auth/hooks/useAuth";
-import { DayForm } from "../../features/days/components/DayForm/DayForm";
-import { DeleteDay } from "../../features/days/components/DeleteDay/DeleteDay";
-import { useDays } from "../../features/days/hooks/useDays";
-import { deleteDay, updateDay } from "../../features/days/services/daysService";
-import type { DayFormValues } from "../../features/days/schemas/daysSchemas";
+import { BackLink } from "@/components/BackLink/BackLink";
+import { Button } from "@/components/Button/Button";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
+import { ScreenHeader } from "@/components/ScreenHeader/ScreenHeader";
+import { useAuth } from "@/features/auth/hooks/useAuth";
+import { DayForm } from "@/features/days/components/DayForm/DayForm";
+import { DeleteDay } from "@/features/days/components/DeleteDay/DeleteDay";
+import { useDays } from "@/features/days/hooks/useDays";
+import { deleteDay, updateDay } from "@/features/days/services/daysService";
+import type { DayFormValues } from "@/features/days/schemas/daysSchemas";
 import styles from "./EditDayPage.module.css";
 
 type ConfirmStep = "editing" | "deleting";

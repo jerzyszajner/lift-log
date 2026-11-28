@@ -1,4 +1,4 @@
-import { formatShortDate } from "../../../utils/formatShortDate";
+import { formatShortDate } from "@/utils/formatShortDate";
 
 export function formatLogDate(date: string) {
   const [year, month, day] = date.split("-").map(Number);

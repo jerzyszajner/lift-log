@@ -1,4 +1,4 @@
-import type { DayExercise } from "../../../days/schemas/daysSchemas";
+import type { DayExercise } from "@/features/days/schemas/daysSchemas";
 import styles from "./LogExercise.module.css";
 
 type LogExerciseProps = {

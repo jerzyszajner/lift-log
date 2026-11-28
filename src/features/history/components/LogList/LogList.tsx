@@ -1,9 +1,9 @@
 import { Link } from "react-router";
 import { ChevronRight } from "lucide-react";
-import { formatSets } from "../../../workout/utils/formatSets";
-import { countSets } from "../../utils/countSets";
-import { formatLogDate } from "../../utils/formatLogDate";
-import type { Log } from "../../../workout/schemas/workoutSchemas";
+import { formatSets } from "@/features/workout/utils/formatSets";
+import { countSets } from "@/features/history/utils/countSets";
+import { formatLogDate } from "@/features/history/utils/formatLogDate";
+import type { Log } from "@/features/workout/schemas/workoutSchemas";
 import styles from "./LogList.module.css";
 
 type LogListProps = {

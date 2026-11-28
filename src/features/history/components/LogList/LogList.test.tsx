@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, test } from "vitest";
 import { LogList } from "./LogList";
-import type { Log } from "../../../workout/schemas/workoutSchemas";
+import type { Log } from "@/features/workout/schemas/workoutSchemas";
 
 const logs: Log[] = [
   {

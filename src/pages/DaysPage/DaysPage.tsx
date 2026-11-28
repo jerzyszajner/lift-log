@@ -1,10 +1,10 @@
 import { Link } from "react-router";
 import { Pencil, Play, Plus } from "lucide-react";
-import { ButtonLink } from "../../components/ButtonLink/ButtonLink";
-import { ErrorMessage } from "../../components/ErrorMessage/ErrorMessage";
-import { ScreenHeader } from "../../components/ScreenHeader/ScreenHeader";
-import { useDays } from "../../features/days/hooks/useDays";
-import { getWeekdayLabel } from "../../features/days/utils/getWeekdayLabel";
+import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
+import { ScreenHeader } from "@/components/ScreenHeader/ScreenHeader";
+import { useDays } from "@/features/days/hooks/useDays";
+import { getWeekdayLabel } from "@/features/days/utils/getWeekdayLabel";
 import styles from "./DaysPage.module.css";
 
 export function DaysPage() {

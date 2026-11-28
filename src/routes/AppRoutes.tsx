@@ -1,17 +1,17 @@
 import { BrowserRouter, Routes, Route } from "react-router";
-import { Layout } from "../components/Layout/Layout";
-import { ProtectedRoute } from "../features/auth/components/ProtectedRoute/ProtectedRoute";
-import { PublicRoute } from "../features/auth/components/PublicRoute/PublicRoute";
-import { DaysPage } from "../pages/DaysPage/DaysPage";
-import { EditDayPage } from "../pages/EditDayPage/EditDayPage";
-import { NewDayPage } from "../pages/NewDayPage/NewDayPage";
-import { WorkoutPage } from "../pages/WorkoutPage/WorkoutPage";
-import { HistoryPage } from "../pages/HistoryPage/HistoryPage";
-import { HistoryDetailPage } from "../pages/HistoryDetailPage/HistoryDetailPage";
-import { AccountPage } from "../pages/AccountPage/AccountPage";
-import { LoginPage } from "../pages/LoginPage/LoginPage";
-import { SignUpPage } from "../pages/SignUpPage/SignUpPage";
-import { NotFoundPage } from "../pages/NotFoundPage/NotFoundPage";
+import { Layout } from "@/components/Layout/Layout";
+import { ProtectedRoute } from "@/features/auth/components/ProtectedRoute/ProtectedRoute";
+import { PublicRoute } from "@/features/auth/components/PublicRoute/PublicRoute";
+import { DaysPage } from "@/pages/DaysPage/DaysPage";
+import { EditDayPage } from "@/pages/EditDayPage/EditDayPage";
+import { NewDayPage } from "@/pages/NewDayPage/NewDayPage";
+import { WorkoutPage } from "@/pages/WorkoutPage/WorkoutPage";
+import { HistoryPage } from "@/pages/HistoryPage/HistoryPage";
+import { HistoryDetailPage } from "@/pages/HistoryDetailPage/HistoryDetailPage";
+import { AccountPage } from "@/pages/AccountPage/AccountPage";
+import { LoginPage } from "@/pages/LoginPage/LoginPage";
+import { SignUpPage } from "@/pages/SignUpPage/SignUpPage";
+import { NotFoundPage } from "@/pages/NotFoundPage/NotFoundPage";
 
 export function AppRoutes() {
   return (

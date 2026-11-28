@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { hasExerciseErrors } from "./hasExerciseErrors";
-import type { WorkoutExercise } from "../schemas/workoutSchemas";
+import type { WorkoutExercise } from "@/features/workout/schemas/workoutSchemas";
 
 const exercise: WorkoutExercise = {
   id: "1",

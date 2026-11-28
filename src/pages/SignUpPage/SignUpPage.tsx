@@ -1,6 +1,6 @@
-import { ButtonLink } from "../../components/ButtonLink/ButtonLink";
-import { Logo } from "../../components/Logo/Logo";
-import { SignUpForm } from "../../features/auth/components/SignUpForm/SignUpForm";
+import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
+import { Logo } from "@/components/Logo/Logo";
+import { SignUpForm } from "@/features/auth/components/SignUpForm/SignUpForm";
 import styles from "./SignUpPage.module.css";
 
 export function SignUpPage() {

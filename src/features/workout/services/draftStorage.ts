@@ -1,5 +1,5 @@
-import { workoutDraftSchema } from "../schemas/workoutSchemas";
-import type { WorkoutExercise } from "../schemas/workoutSchemas";
+import { workoutDraftSchema } from "@/features/workout/schemas/workoutSchemas";
+import type { WorkoutExercise } from "@/features/workout/schemas/workoutSchemas";
 
 function getDraftKey(uid: string, dayId: string) {
   return `lift-log:draft:${uid}:${dayId}`;

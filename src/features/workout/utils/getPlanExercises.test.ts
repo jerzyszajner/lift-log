@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { getPlanExercises } from "./getPlanExercises";
-import type { WorkoutExercise } from "../schemas/workoutSchemas";
+import type { WorkoutExercise } from "@/features/workout/schemas/workoutSchemas";
 
 describe("getPlanExercises", () => {
   test("keeps every exercise and set without id and done", () => {

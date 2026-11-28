@@ -2,7 +2,7 @@ import { z } from "zod";
 import {
   dayExerciseSchema,
   setEntrySchema,
-} from "../../days/schemas/daysSchemas";
+} from "@/features/days/schemas/daysSchemas";
 
 export const workoutSetSchema = setEntrySchema.extend({
   done: z.boolean(),

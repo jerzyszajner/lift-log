@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { dayExerciseSchema } from "../../days/schemas/daysSchemas";
-import type { WorkoutExercise } from "../schemas/workoutSchemas";
+import { dayExerciseSchema } from "@/features/days/schemas/daysSchemas";
+import type { WorkoutExercise } from "@/features/workout/schemas/workoutSchemas";
 
 export type ExerciseErrors = {
   name?: string;

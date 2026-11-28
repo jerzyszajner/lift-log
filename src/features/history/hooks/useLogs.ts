@@ -1,8 +1,8 @@
 import { useCallback } from "react";
-import { useAuth } from "../../auth/hooks/useAuth";
-import { useCollection } from "../../../hooks/useCollection";
-import { subscribeToLogs } from "../services/logsService";
-import type { Log } from "../../workout/schemas/workoutSchemas";
+import { useAuth } from "@/features/auth/hooks/useAuth";
+import { useCollection } from "@/hooks/useCollection";
+import { subscribeToLogs } from "@/features/history/services/logsService";
+import type { Log } from "@/features/workout/schemas/workoutSchemas";
 
 export function useLogs() {
   const { user } = useAuth();
