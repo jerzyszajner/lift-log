@@ -41,6 +41,10 @@ describe("createWorkout", () => {
     expect(workout[0].name).toBe("");
   });
 
+  test("gives the same id for an empty plan", () => {
+    expect(createWorkout([])).toEqual(createWorkout([]));
+  });
+
   test("does not change the plan", () => {
     createWorkout(plan);
     expect(plan[0].sets[0]).toEqual({ reps: 10, weight: 60 });
