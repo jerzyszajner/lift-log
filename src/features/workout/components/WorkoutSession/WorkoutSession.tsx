@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { BackLink } from "../../../../components/BackLink/BackLink";
 import { Button } from "../../../../components/Button/Button";
@@ -13,6 +13,7 @@ import { removeAt } from "../../../../utils/removeAt";
 import { updateAt } from "../../../../utils/updateAt";
 import { useAuth } from "../../../auth/hooks/useAuth";
 import { updateExercises } from "../../../days/services/daysService";
+import { clearDraft, saveDraft } from "../../services/draftStorage";
 import { finishWorkout } from "../../services/workoutService";
 import { createWorkout } from "../../utils/createWorkout";
 import { createWorkoutExercise } from "../../utils/createWorkoutExercise";
@@ -128,6 +129,16 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
   const doneCount = allSets.filter((set) => set.done).length;
   const isDirty = JSON.stringify(exercises) !== JSON.stringify(initialExercises);
   const exerciseErrors = showErrors ? getExerciseErrors(exercises) : null;
+  const today = formatDate(date);
+
+  useEffect(() => {
+    if (!user) return;
+    if (isDirty) {
+      saveDraft(user.uid, day.id, today, exercises);
+    } else {
+      clearDraft(user.uid, day.id);
+    }
+  }, [user, day.id, today, exercises, isDirty]);
 
   async function saveWorkout() {
     setStep("saving");
@@ -140,12 +151,13 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
         user.uid,
         day.id,
         {
-          date: formatDate(date),
+          date: today,
           dayName: day.name,
           exercises: getDoneExercises(exercises),
         },
         getPlanExercises(exercises),
       );
+      clearDraft(user.uid, day.id);
       setStep("finished");
     } catch (err) {
       console.error(err);
@@ -162,6 +174,7 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
         throw new Error("Cannot save a plan without a signed in user");
       }
       await updateExercises(user.uid, day.id, getPlanExercises(exercises));
+      clearDraft(user.uid, day.id);
       navigate("/");
     } catch (err) {
       console.error(err);
@@ -193,6 +206,11 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
     if (!isDirty || step === "saving") return;
     event.preventDefault();
     setStep("leaving");
+  }
+
+  function handleLeave() {
+    if (user) clearDraft(user.uid, day.id);
+    navigate("/");
   }
 
   if (step === "finished") {
@@ -262,7 +280,7 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
             cancelLabel="Stay"
             confirmLabel="Leave"
             onCancel={() => setStep("working")}
-            onConfirm={() => navigate("/")}
+            onConfirm={handleLeave}
           />
         )}
       </div>
