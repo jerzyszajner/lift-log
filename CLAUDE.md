@@ -18,7 +18,7 @@ Data fetching: Firestore `onSnapshot` is called only in `services/`, in one `sub
 - Commits: imperative, lowercase, one topic each (e.g. `add set row component`). If the message needs "and", split it. A function and its test are one commit, a component and its use in a page are two, the styles of one component are one. Logic, styles and `aria` never share a commit (attributes that `Field` builds are part of `Field`'s own logic commit).
 - A commit body is added only when the reason for the change is not clear from the diff. It explains why, in plain sentences, lines up to 72 characters.
 - Never commit `.env` files. Branch: `main` only.
-- Firebase SDK calls (reads, writes, listeners, auth) live only in `services/`. Hooks and components call service functions. Types and the `FirebaseError` class may be imported anywhere.
+- Firebase SDK calls (reads, writes, listeners, auth) and `localStorage` live only in `services/`. Hooks and components call service functions. Types and the `FirebaseError` class may be imported anywhere.
 - Errors: log the real error with `console.error(err)`. Show the user only our own text (fixed or mapped, like `getAuthErrorMessage`), never `err.message` from a library.
 
 ## Code style
@@ -42,6 +42,7 @@ Data fetching: Firestore `onSnapshot` is called only in `services/`, in one `sub
 - A day is a named workout (for example `Chest and biceps`) with a `weekday` number, 1 to 7, Monday is 1. Two days may share a weekday (no validation). `subscribeToDays` sorts with one `orderBy("weekday")`, nothing sorts in the pages. Changing the weekday of a day moves it in the list by itself (`onSnapshot`). The date stays only in logs and History, `weekday` is a plan field.
 - A log keeps its own copy of names and sets, so changing the plan never changes history.
 - The day screen (`/workout/:dayId`) is the only place where exercises and sets are edited. The plan is always the whole screen as saved (every exercise and set, without `done`). There is no "only today" mode and no separate "last time" view. `Edit day` changes only the name and the weekday.
+- Unsaved changes on the day screen are kept as a draft in `localStorage` (one per user and day). The draft comes back without asking, only on the same date, and is cleared after a save or `Leave`.
 - The bottom button saves the day screen: with no done set it is `Save plan` (writes the exercises to the day), with done sets it is `Finish workout` (writes the log and the day in one `writeBatch`). A new day opens the day screen with one empty exercise.
 - Exercise cards on the day screen are an accordion: one card is open at a time, opening another closes the previous one. A new exercise opens in edit mode.
 - The pencil sits in the card header, also on a collapsed card. Tapping it opens the card in edit mode.
