@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { logSchema } from "./workoutSchemas";
+import { logSchema, workoutDraftSchema } from "./workoutSchemas";
 
 const validLog = {
   date: "2026-11-18",
@@ -23,5 +23,32 @@ describe("logSchema", () => {
       logSchema.safeParse({ ...validLog, date: "2026-11-18T23:30:00Z" })
         .success,
     ).toBe(false);
+  });
+});
+
+const validDraft = {
+  date: "2026-11-28",
+  exercises: [
+    {
+      id: "a1",
+      name: "Bench press",
+      sets: [{ reps: 10, weight: 60, done: true }],
+    },
+  ],
+};
+
+describe("workoutDraftSchema", () => {
+  test("accepts a date and workout exercises", () => {
+    expect(workoutDraftSchema.parse(validDraft)).toEqual(validDraft);
+  });
+
+  test("rejects a set without done", () => {
+    const draft = {
+      ...validDraft,
+      exercises: [
+        { id: "a1", name: "Bench press", sets: [{ reps: 10, weight: 60 }] },
+      ],
+    };
+    expect(workoutDraftSchema.safeParse(draft).success).toBe(false);
   });
 });

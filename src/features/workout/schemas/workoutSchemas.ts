@@ -17,6 +17,13 @@ export const workoutExerciseSchema = dayExerciseSchema.extend({
 
 export type WorkoutExercise = z.infer<typeof workoutExerciseSchema>;
 
+export const workoutDraftSchema = z.object({
+  date: z.iso.date(),
+  exercises: z.array(workoutExerciseSchema),
+});
+
+export type WorkoutDraft = z.infer<typeof workoutDraftSchema>;
+
 export const logSchema = z.object({
   date: z.iso.date(),
   dayName: z.string().min(1),
