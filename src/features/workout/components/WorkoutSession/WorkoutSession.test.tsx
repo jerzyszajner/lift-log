@@ -116,22 +116,6 @@ describe("WorkoutSession", () => {
     expect(finishWorkout).not.toHaveBeenCalled();
   });
 
-  test("asks before leaving after a change", async () => {
-    render(
-      <MemoryRouter>
-        <WorkoutSession day={day} />
-      </MemoryRouter>,
-    );
-
-    await userEvent.click(
-      screen.getByRole("button", { name: "Edit exercise 1" }),
-    );
-    await userEvent.click(screen.getByRole("button", { name: "Add set" }));
-    await userEvent.click(screen.getByRole("link", { name: "Days" }));
-
-    expect(screen.getByText("Leave without saving?")).toBeTruthy();
-  });
-
   test("restores unsaved changes after a remount", async () => {
     const { unmount } = render(
       <MemoryRouter>
@@ -206,21 +190,6 @@ describe("WorkoutSession", () => {
     await userEvent.click(
       screen.getByRole("checkbox", { name: "Done, set 1" }),
     );
-
-    expect(localStorage.length).toBe(0);
-  });
-
-  test("forgets unsaved changes after leaving", async () => {
-    render(
-      <MemoryRouter>
-        <WorkoutSession day={day} />
-      </MemoryRouter>,
-    );
-    await userEvent.click(
-      screen.getByRole("checkbox", { name: "Done, set 1" }),
-    );
-    await userEvent.click(screen.getByRole("link", { name: "Days" }));
-    await userEvent.click(screen.getByRole("button", { name: "Leave" }));
 
     expect(localStorage.length).toBe(0);
   });

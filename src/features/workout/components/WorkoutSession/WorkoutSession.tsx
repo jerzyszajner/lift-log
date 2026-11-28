@@ -28,17 +28,11 @@ import { getPlanExercises } from "../../utils/getPlanExercises";
 import { hasExerciseErrors } from "../../utils/hasExerciseErrors";
 import { ExerciseCard } from "../ExerciseCard/ExerciseCard";
 import { WorkoutProgress } from "../WorkoutProgress/WorkoutProgress";
-import type { MouseEvent } from "react";
 import type { Day } from "../../../days/schemas/daysSchemas";
 import type { WorkoutExercise } from "../../schemas/workoutSchemas";
 import styles from "./WorkoutSession.module.css";
 
-type WorkoutStep =
-  | "working"
-  | "confirming"
-  | "leaving"
-  | "saving"
-  | "finished";
+type WorkoutStep = "working" | "confirming" | "saving" | "finished";
 
 type WorkoutSessionProps = {
   day: Day;
@@ -207,17 +201,6 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
     saveWorkout();
   }
 
-  function handleBack(event: MouseEvent<HTMLAnchorElement>) {
-    if (!isDirty || step === "saving") return;
-    event.preventDefault();
-    setStep("leaving");
-  }
-
-  function handleLeave() {
-    if (user) clearDraft(user.uid, day.id);
-    navigate("/");
-  }
-
   if (step === "finished") {
     return (
       <main className={styles.page}>
@@ -237,7 +220,7 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
       <div className={styles.top}>
         <ScreenHeader
           title={day.name}
-          back={<BackLink to="/" label="Days" onClick={handleBack} />}
+          back={<BackLink to="/" label="Days" />}
         >
           <p className={styles.date}>{formatShortDate(date)}</p>
         </ScreenHeader>
@@ -277,15 +260,6 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
             confirmLabel="Finish"
             onCancel={() => setStep("working")}
             onConfirm={saveWorkout}
-          />
-        )}
-        {step === "leaving" && (
-          <ConfirmBar
-            message="Leave without saving?"
-            cancelLabel="Stay"
-            confirmLabel="Leave"
-            onCancel={() => setStep("working")}
-            onConfirm={handleLeave}
           />
         )}
       </div>
