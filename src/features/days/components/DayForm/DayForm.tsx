@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "../../../../components/Button/Button";
@@ -15,7 +15,6 @@ type DayFormProps = {
   onSubmit: (values: DayFormValues) => Promise<void>;
   defaultValues?: DayFormValues;
   confirmBar?: ReactNode;
-  onDirtyChange?: (isDirty: boolean) => void;
   children?: ReactNode;
 };
 
@@ -23,7 +22,6 @@ export function DayForm({
   onSubmit,
   defaultValues,
   confirmBar,
-  onDirtyChange,
   children,
 }: DayFormProps) {
   const [submitError, setSubmitError] = useState("");
@@ -31,15 +29,11 @@ export function DayForm({
     register,
     control,
     handleSubmit,
-    formState: { errors, isSubmitting, isDirty },
+    formState: { errors, isSubmitting },
   } = useForm<DayFormValues>({
     resolver: zodResolver(dayFormSchema),
     defaultValues: { name: "", weekday: 1, ...defaultValues },
   });
-
-  useEffect(() => {
-    onDirtyChange?.(isDirty);
-  }, [isDirty, onDirtyChange]);
 
   async function submit(values: DayFormValues) {
     setSubmitError("");

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { BackLink } from "../../components/BackLink/BackLink";
 import { Button } from "../../components/Button/Button";
-import { ConfirmBar } from "../../components/ConfirmBar/ConfirmBar";
 import { ErrorMessage } from "../../components/ErrorMessage/ErrorMessage";
 import { ScreenHeader } from "../../components/ScreenHeader/ScreenHeader";
 import { useAuth } from "../../features/auth/hooks/useAuth";
@@ -10,11 +9,10 @@ import { DayForm } from "../../features/days/components/DayForm/DayForm";
 import { DeleteDay } from "../../features/days/components/DeleteDay/DeleteDay";
 import { useDays } from "../../features/days/hooks/useDays";
 import { deleteDay, updateDay } from "../../features/days/services/daysService";
-import type { MouseEvent } from "react";
 import type { DayFormValues } from "../../features/days/schemas/daysSchemas";
 import styles from "./EditDayPage.module.css";
 
-type ConfirmStep = "editing" | "deleting" | "leaving";
+type ConfirmStep = "editing" | "deleting";
 
 export function EditDayPage() {
   const { user } = useAuth();
@@ -22,7 +20,6 @@ export function EditDayPage() {
   const { dayId } = useParams();
   const { days, isLoading, hasError } = useDays();
   const day = days.find((item) => item.id === dayId);
-  const [isDirty, setIsDirty] = useState(false);
   const [confirmStep, setConfirmStep] = useState<ConfirmStep>("editing");
 
   async function handleSubmit(values: DayFormValues) {
@@ -39,12 +36,6 @@ export function EditDayPage() {
     }
     await deleteDay(user.uid, day.id);
     navigate("/");
-  }
-
-  function handleBack(event: MouseEvent<HTMLAnchorElement>) {
-    if (!isDirty) return;
-    event.preventDefault();
-    setConfirmStep("leaving");
   }
 
   if (isLoading) {
@@ -74,25 +65,16 @@ export function EditDayPage() {
       <div className={styles.top}>
         <ScreenHeader
           title="Edit day"
-          back={<BackLink to="/" label="Days" onClick={handleBack} />}
+          back={<BackLink to="/" label="Days" />}
         />
       </div>
       <DayForm
         onSubmit={handleSubmit}
-        onDirtyChange={setIsDirty}
         confirmBar={
           confirmStep === "deleting" ? (
             <DeleteDay
               onCancel={() => setConfirmStep("editing")}
               onDelete={handleDelete}
-            />
-          ) : confirmStep === "leaving" ? (
-            <ConfirmBar
-              message="Leave without saving?"
-              cancelLabel="Stay"
-              confirmLabel="Leave"
-              onCancel={() => setConfirmStep("editing")}
-              onConfirm={() => navigate("/")}
             />
           ) : undefined
         }

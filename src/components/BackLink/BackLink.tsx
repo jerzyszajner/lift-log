@@ -1,17 +1,15 @@
 import { Link } from "react-router";
 import { ChevronLeft } from "lucide-react";
-import type { MouseEvent } from "react";
 import styles from "./BackLink.module.css";
 
 type BackLinkProps = {
   to: string;
   label: string;
-  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
 };
 
-export function BackLink({ to, label, onClick }: BackLinkProps) {
+export function BackLink({ to, label }: BackLinkProps) {
   return (
-    <Link className={styles.link} to={to} onClick={onClick}>
+    <Link className={styles.link} to={to}>
       <ChevronLeft />
       {label}
     </Link>

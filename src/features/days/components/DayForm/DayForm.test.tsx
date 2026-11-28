@@ -4,12 +4,13 @@ import { describe, expect, test, vi } from "vitest";
 import { DayForm } from "./DayForm";
 
 describe("DayForm", () => {
-  test("reports changes", async () => {
-    const onDirtyChange = vi.fn();
-    render(<DayForm onSubmit={vi.fn()} onDirtyChange={onDirtyChange} />);
+  test("does not save a day without a name", async () => {
+    const onSubmit = vi.fn();
+    render(<DayForm onSubmit={onSubmit} />);
 
-    await userEvent.type(screen.getByLabelText("Day name"), "Legs");
+    await userEvent.click(screen.getByRole("button", { name: "Save day" }));
 
-    expect(onDirtyChange).toHaveBeenLastCalledWith(true);
+    expect(screen.getByText("Enter a day name")).toBeTruthy();
+    expect(onSubmit).not.toHaveBeenCalled();
   });
 });
