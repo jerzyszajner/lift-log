@@ -1,0 +1,76 @@
+import { useContext } from "react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { RadioContext } from "@/features/radio/context/RadioContext";
+import { RadioProvider } from "./RadioProvider";
+
+function RadioConsumer() {
+  const radio = useContext(RadioContext);
+
+  return (
+    <>
+      <p>{radio?.status}</p>
+      <button onClick={radio?.play}>Play</button>
+      <button onClick={radio?.stop}>Stop</button>
+    </>
+  );
+}
+
+function renderRadio() {
+  const { container } = render(
+    <RadioProvider>
+      <RadioConsumer />
+    </RadioProvider>,
+  );
+  const audio = container.querySelector("audio");
+  if (!audio) {
+    throw new Error("audio element not found");
+  }
+  return audio;
+}
+
+describe("RadioProvider", () => {
+  beforeEach(() => {
+    vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
+    vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+    vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  test("sets the stream only after play", async () => {
+    const audio = renderRadio();
+
+    expect(audio.getAttribute("src")).toBeNull();
+
+    await userEvent.click(screen.getByRole("button", { name: "Play" }));
+
+    expect(audio.getAttribute("src")).toContain("ibizaglobalradio");
+    expect(screen.getByText("loading")).toBeInTheDocument();
+  });
+
+  test("shows an error when the stream fails", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const audio = renderRadio();
+
+    await userEvent.click(screen.getByRole("button", { name: "Play" }));
+    fireEvent.error(audio);
+
+    expect(screen.getByText("error")).toBeInTheDocument();
+  });
+
+  test("ignores an error after stop", async () => {
+    const audio = renderRadio();
+
+    await userEvent.click(screen.getByRole("button", { name: "Play" }));
+    await userEvent.click(screen.getByRole("button", { name: "Stop" }));
+    fireEvent.error(audio);
+
+    expect(audio.getAttribute("src")).toBeNull();
+    expect(screen.getByText("idle")).toBeInTheDocument();
+  });
+});

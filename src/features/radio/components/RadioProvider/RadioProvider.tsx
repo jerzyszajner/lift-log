@@ -1,0 +1,80 @@
+import { useEffect, useRef, useState } from "react";
+import { RadioContext } from "@/features/radio/context/RadioContext";
+import type { ReactNode } from "react";
+import type { RadioStatus } from "@/features/radio/context/RadioContext";
+
+const STREAM_URL =
+  "https://listenssl.ibizaglobalradio.com:8024/ibizaglobalradio.mp3";
+
+function disconnect(audio: HTMLAudioElement) {
+  audio.pause();
+  audio.removeAttribute("src");
+  audio.load();
+}
+
+type RadioProviderProps = { children: ReactNode };
+
+export function RadioProvider({ children }: RadioProviderProps) {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [status, setStatus] = useState<RadioStatus>("idle");
+
+  useEffect(() => {
+    const audio = audioRef.current;
+
+    return () => {
+      if (audio) {
+        disconnect(audio);
+      }
+    };
+  }, []);
+
+  function play() {
+    const audio = audioRef.current;
+    if (!audio) {
+      return;
+    }
+
+    audio.src = STREAM_URL;
+    setStatus("loading");
+    audio.play().catch((err: unknown) => {
+      if (err instanceof DOMException && err.name === "AbortError") {
+        return;
+      }
+      console.error(err);
+      setStatus("error");
+    });
+  }
+
+  function stop() {
+    const audio = audioRef.current;
+    if (!audio) {
+      return;
+    }
+
+    disconnect(audio);
+    setStatus("idle");
+  }
+
+  function handleError() {
+    const audio = audioRef.current;
+    if (!audio?.getAttribute("src")) {
+      return;
+    }
+
+    console.error(audio.error);
+    setStatus("error");
+  }
+
+  return (
+    <RadioContext.Provider value={{ status, play, stop }}>
+      {children}
+      <audio
+        ref={audioRef}
+        preload="none"
+        onPlaying={() => setStatus("playing")}
+        onWaiting={() => setStatus("loading")}
+        onError={handleError}
+      />
+    </RadioContext.Provider>
+  );
+}
