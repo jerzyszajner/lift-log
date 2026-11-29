@@ -1,5 +1,73 @@
 # lift-log
 
-Strength training tracker. Plan your training days, then log the real results during a workout.
+Strength training tracker. Plan your training days (exercises, sets with reps and kg), then log the real results during a workout. Made for the phone, works on desktop too.
 
-Built with React, TypeScript and Vite. Work in progress.
+**Live app:** https://my-lift-log-app.netlify.app/
+
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/days.png" alt="Workout days list" width="30%">
+  <img src="docs/screenshots/workout.png" alt="Workout screen with a set marked as done" width="30%">
+  <img src="docs/screenshots/history.png" alt="History of finished workouts" width="30%">
+</p>
+
+## Features
+
+- Sign up, log in, delete account
+- Plan training days with exercises and sets, assigned to a weekday
+- Run a workout: mark sets as done, adjust reps and kg
+- Unsaved workout is kept as a draft on the device
+- History of finished workouts
+
+## Tech stack
+
+Vite, React, TypeScript, Firebase (Auth and Firestore), react-hook-form with zod, CSS Modules, Vitest and Testing Library (122 tests for the logic and key components). Deployed on Netlify.
+
+## Run locally
+
+1. `npm install`
+2. Create a Firebase project with Email/Password sign in and Firestore.
+3. Copy `.env.example` to `.env` and fill in your Firebase config.
+4. `npm run dev`
+
+Other commands: `npm test -- --run`, `npm run lint`, `npm run build`. Security rules are in `firestore.rules` (only the owner can read and write their data).
+
+## Project structure
+
+```
+src/
+  components/   shared UI (Button, Field, SetRow, Layout, ...)
+  features/     one folder per feature, each with its own
+    auth/         components, hooks, services, schemas and utils
+    days/         the training plan
+    workout/      the workout screen and saving a log
+    history/      finished workouts
+  pages/        thin pages that only compose components
+  routes/       router setup
+  services/     Firebase setup
+  hooks/        generic hooks (useCollection)
+  utils/        generic pure helpers
+```
+
+Firebase calls live only in `services/`. Components and hooks never import `firebase/firestore`.
+
+## Why I built it
+
+I wanted an app to save my own gym results and training plans, and I use it for that. I also built it to learn how to work with an AI assistant (Claude Code) on a real project: writing clear instructions (`CLAUDE.md`), planning in small steps and reviewing every change. It was a way to refresh and strengthen my React and TypeScript too.
+
+What I learned:
+
+- A short, concrete plan saves more time than fast coding. Decisions are cheaper to change before the code exists.
+- The first working solution is not always the simplest. Asking "is this needed?" removed a whole feature (manual reordering) in favour of a weekday field.
+- AI suggestions need checking: against the library source, against a small test, against how I really use the app.
+- Instructions are code too. They need to be short, consistent and updated when a decision changes.
+
+If I started again, I would test more complex apps of this kind first and spend more time on the plan.
+
+## Known limitations
+
+- Reps and kg accept digits only. A decimal weight (for example 12.5) comes only from the `+` and `-` buttons.
+- There is no password reset and no email verification.
+- Sign up says when an email is already registered, so it is possible to check if an account exists. Accepted for a personal app.
+- Deleting an account removes all data in one batch, which Firestore limits to 500 documents (about three years of training three times a week).
