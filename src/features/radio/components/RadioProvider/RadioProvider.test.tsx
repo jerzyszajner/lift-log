@@ -47,6 +47,8 @@ describe("RadioProvider", () => {
     cleanup();
     vi.restoreAllMocks();
     vi.useRealTimers();
+    vi.unstubAllGlobals();
+    Reflect.deleteProperty(navigator, "mediaSession");
   });
 
   test("sets the stream only after play", async () => {
@@ -92,6 +94,33 @@ describe("RadioProvider", () => {
 
     expect(audio.getAttribute("src")).toBeNull();
     expect(screen.getByText("idle")).toBeInTheDocument();
+  });
+
+  test("plays from the lock screen", () => {
+    const setActionHandler = vi.fn();
+    Object.defineProperty(navigator, "mediaSession", {
+      value: { metadata: null, setActionHandler },
+      configurable: true,
+    });
+    vi.stubGlobal(
+      "MediaMetadata",
+      class {
+        constructor(init: MediaMetadataInit) {
+          Object.assign(this, init);
+        }
+      },
+    );
+    const audio = renderRadio();
+
+    const playHandler = setActionHandler.mock.calls.find(
+      ([action]) => action === "play",
+    )?.[1];
+    act(() => {
+      playHandler({ action: "play" });
+    });
+
+    expect(audio.getAttribute("src")).toContain("ibizaglobalradio");
+    expect(screen.getByText("loading")).toBeInTheDocument();
   });
 
   test("ignores an error after stop", async () => {

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { RadioContext } from "@/features/radio/context/RadioContext";
 import type { ReactNode } from "react";
 import type { RadioStatus } from "@/features/radio/context/RadioContext";
@@ -44,7 +44,7 @@ export function RadioProvider({ children }: RadioProviderProps) {
     return () => clearTimeout(timer);
   }, [status]);
 
-  function play() {
+  const play = useCallback(() => {
     const audio = audioRef.current;
     if (!audio) {
       return;
@@ -59,9 +59,9 @@ export function RadioProvider({ children }: RadioProviderProps) {
       console.error(err);
       setStatus("error");
     });
-  }
+  }, []);
 
-  function stop() {
+  const stop = useCallback(() => {
     const audio = audioRef.current;
     if (!audio) {
       return;
@@ -69,7 +69,27 @@ export function RadioProvider({ children }: RadioProviderProps) {
 
     disconnect(audio);
     setStatus("idle");
-  }
+  }, []);
+
+  useEffect(() => {
+    if (!("mediaSession" in navigator)) {
+      return;
+    }
+
+    const session = navigator.mediaSession;
+    session.metadata = new MediaMetadata({
+      title: STATION_NAME,
+      artist: "Live radio",
+    });
+    session.setActionHandler("play", play);
+    session.setActionHandler("pause", stop);
+
+    return () => {
+      session.metadata = null;
+      session.setActionHandler("play", null);
+      session.setActionHandler("pause", null);
+    };
+  }, [play, stop]);
 
   function handleError() {
     const audio = audioRef.current;
