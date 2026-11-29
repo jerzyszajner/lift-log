@@ -10,6 +10,7 @@ import { deleteAccountSchema } from "@/features/auth/schemas/authSchemas";
 import { deleteAccount } from "@/features/auth/services/authService";
 import { getAuthErrorMessage } from "@/features/auth/utils/getAuthErrorMessage";
 import type { DeleteAccountFormValues } from "@/features/auth/schemas/authSchemas";
+import styles from "./DeleteAccount.module.css";
 
 export function DeleteAccount() {
   const [isConfirming, setIsConfirming] = useState(false);
@@ -54,9 +55,9 @@ export function DeleteAccount() {
 
   if (!isConfirming) {
     return (
-      <section>
-        <h2>Delete account</h2>
-        <p>
+      <section className={styles.card}>
+        <h2 className={styles.title}>Delete account</h2>
+        <p className={styles.text}>
           Removes your account and all your days and workouts. This cannot be
           undone.
         </p>
@@ -68,9 +69,9 @@ export function DeleteAccount() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate>
-      <h2>Delete your account?</h2>
-      <p>
+    <form className={styles.card} onSubmit={handleSubmit(onSubmit)} noValidate>
+      <h2 className={styles.title}>Delete your account?</h2>
+      <p className={styles.text}>
         Enter your password to confirm. Your days and workouts will be deleted
         for good.
       </p>
@@ -85,16 +86,18 @@ export function DeleteAccount() {
         )}
       </Field>
       {deleteError && <ErrorMessage role="alert">{deleteError}</ErrorMessage>}
-      <Button
-        variant="secondary"
-        onClick={handleCancel}
-        disabled={isSubmitting}
-      >
-        Cancel
-      </Button>
-      <Button type="submit" variant="danger" disabled={isSubmitting}>
-        Delete account
-      </Button>
+      <div className={styles.actions}>
+        <Button
+          variant="secondary"
+          onClick={handleCancel}
+          disabled={isSubmitting}
+        >
+          Cancel
+        </Button>
+        <Button type="submit" variant="danger" disabled={isSubmitting}>
+          Delete account
+        </Button>
+      </div>
     </form>
   );
 }
