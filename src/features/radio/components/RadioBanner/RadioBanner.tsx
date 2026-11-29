@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useMatch } from "react-router";
 import { RadioPlayer } from "@/features/radio/components/RadioPlayer/RadioPlayer";
 import { useRadio } from "@/features/radio/hooks/useRadio";
@@ -5,8 +6,14 @@ import { useRadio } from "@/features/radio/hooks/useRadio";
 export function RadioBanner() {
   const { status } = useRadio();
   const isWorkout = useMatch("/workout/:dayId");
+  const [wasShown, setWasShown] = useState(false);
+  const isOn = status !== "idle";
 
-  if (status === "idle" || isWorkout) {
+  if (isOn && !wasShown) {
+    setWasShown(true);
+  }
+
+  if (isWorkout || (!isOn && !wasShown)) {
     return null;
   }
 
