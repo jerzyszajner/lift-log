@@ -36,8 +36,10 @@ export async function deleteAccount(password: string) {
   const credential = EmailAuthProvider.credential(user.email, password);
   await reauthenticateWithCredential(user, credential);
 
-  const days = await getDocs(collection(db, "users", user.uid, "days"));
-  const logs = await getDocs(collection(db, "users", user.uid, "logs"));
+  const [days, logs] = await Promise.all([
+    getDocs(collection(db, "users", user.uid, "days")),
+    getDocs(collection(db, "users", user.uid, "logs")),
+  ]);
   const batch = writeBatch(db);
   for (const snapshot of [...days.docs, ...logs.docs]) {
     batch.delete(snapshot.ref);
