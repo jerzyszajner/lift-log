@@ -3,6 +3,7 @@ import { RadioContext } from "@/features/radio/context/RadioContext";
 import type { ReactNode } from "react";
 import type { RadioStatus } from "@/features/radio/context/RadioContext";
 
+const STATION_NAME = "Ibiza Global Radio";
 const STREAM_URL =
   "https://listenssl.ibizaglobalradio.com:8024/ibizaglobalradio.mp3";
 const LOADING_TIMEOUT_MS = 10_000;
@@ -89,7 +90,9 @@ export function RadioProvider({ children }: RadioProviderProps) {
   }
 
   return (
-    <RadioContext.Provider value={{ status, play, stop }}>
+    <RadioContext.Provider
+      value={{ stationName: STATION_NAME, status, play, stop }}
+    >
       {children}
       <audio
         ref={audioRef}

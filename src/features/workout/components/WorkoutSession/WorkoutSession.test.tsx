@@ -71,6 +71,7 @@ describe("WorkoutSession", () => {
       isLoading: false,
     });
     vi.mocked(useRadio).mockReturnValue({
+      stationName: "Test Radio",
       status: "idle",
       play: vi.fn(),
       stop: vi.fn(),

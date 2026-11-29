@@ -25,7 +25,7 @@ const BUTTON_LABELS = {
 };
 
 export function RadioPlayer() {
-  const { status, play, stop } = useRadio();
+  const { stationName, status, play, stop } = useRadio();
   const isOn = status === "loading" || status === "playing";
 
   function handleToggle() {
@@ -43,7 +43,7 @@ export function RadioPlayer() {
         className={status === "playing" ? styles.iconOn : styles.icon}
       />
       <div className={styles.text}>
-        <p className={styles.station}>Ibiza Global Radio</p>
+        <p className={styles.station}>{stationName}</p>
         {status === "error" ? (
           <ErrorMessage role="alert">Can't connect. Try again.</ErrorMessage>
         ) : (
