@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import styles from "./EmptyState.module.css";
 
 type EmptyStateProps = {
   icon: ReactNode;
@@ -14,9 +15,9 @@ export function EmptyState({
   children,
 }: EmptyStateProps) {
   return (
-    <div>
-      <div>{icon}</div>
-      <h2>{title}</h2>
+    <div className={styles.card}>
+      <div className={styles.icon}>{icon}</div>
+      <h2 className={styles.title}>{title}</h2>
       <p>{description}</p>
       {children}
     </div>
