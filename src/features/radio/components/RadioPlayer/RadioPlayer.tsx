@@ -17,6 +17,13 @@ const BUTTON_ICONS = {
   error: <Play size={20} fill="currentColor" />,
 };
 
+const BUTTON_LABELS = {
+  idle: "Play radio",
+  loading: "Cancel loading",
+  playing: "Stop radio",
+  error: "Play radio",
+};
+
 export function RadioPlayer() {
   const { status, play, stop } = useRadio();
   const isOn = status === "loading" || status === "playing";
@@ -30,7 +37,7 @@ export function RadioPlayer() {
   }
 
   return (
-    <section className={styles.bar}>
+    <section className={styles.bar} aria-label="Radio">
       <Radio
         size={22}
         className={status === "playing" ? styles.iconOn : styles.icon}
@@ -38,15 +45,14 @@ export function RadioPlayer() {
       <div className={styles.text}>
         <p className={styles.station}>Ibiza Global Radio</p>
         {status === "error" ? (
-          <ErrorMessage>Can't connect. Try again.</ErrorMessage>
+          <ErrorMessage role="alert">Can't connect. Try again.</ErrorMessage>
         ) : (
-          <p className={styles.status}>{STATUS_TEXT[status]}</p>
+          <p className={styles.status} aria-live="polite">
+            {STATUS_TEXT[status]}
+          </p>
         )}
       </div>
-      <IconButton
-        aria-label={isOn ? "Stop radio" : "Play radio"}
-        onClick={handleToggle}
-      >
+      <IconButton aria-label={BUTTON_LABELS[status]} onClick={handleToggle}>
         {BUTTON_ICONS[status]}
       </IconButton>
     </section>
