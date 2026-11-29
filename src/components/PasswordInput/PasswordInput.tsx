@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
+import { IconButton } from "@/components/IconButton/IconButton";
 import { Input } from "@/components/Input/Input";
 import type { ComponentProps } from "react";
 import styles from "./PasswordInput.module.css";
@@ -16,15 +17,16 @@ export function PasswordInput(props: PasswordInputProps) {
   return (
     <div className={styles.wrapper}>
       <Input {...props} type={showPassword ? "text" : "password"} />
-      <button
-        className={styles.toggle}
-        type="button"
-        aria-label="Show password"
-        aria-pressed={showPassword}
-        onClick={togglePasswordVisibility}
-      >
-        {showPassword ? <EyeOff size={24} /> : <Eye size={24} />}
-      </button>
+      <div className={styles.toggle}>
+        <IconButton
+          radius="sm"
+          aria-label="Show password"
+          aria-pressed={showPassword}
+          onClick={togglePasswordVisibility}
+        >
+          {showPassword ? <EyeOff size={24} /> : <Eye size={24} />}
+        </IconButton>
+      </div>
     </div>
   );
 }
