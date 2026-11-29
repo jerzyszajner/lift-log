@@ -206,6 +206,9 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
   if (step === "finished") {
     return (
       <main className={styles.page}>
+        <div className={styles.top}>
+          <RadioPlayer />
+        </div>
         <div className={styles.summary}>
           <h1 className={styles.title}>Workout finished</h1>
           <p className={styles.message}>{formatSets(doneCount)} done</p>
