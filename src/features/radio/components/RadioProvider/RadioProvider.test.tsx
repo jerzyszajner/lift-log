@@ -85,6 +85,21 @@ describe("RadioProvider", () => {
     expect(screen.getByText("error")).toBeInTheDocument();
   });
 
+  test("keeps the stream when it stalls after playing", () => {
+    vi.useFakeTimers();
+    const audio = renderRadio();
+
+    fireEvent.click(screen.getByRole("button", { name: "Play" }));
+    fireEvent.playing(audio);
+    fireEvent.waiting(audio);
+    act(() => {
+      vi.advanceTimersByTime(10_000);
+    });
+
+    expect(audio.getAttribute("src")).toContain("ibizaglobalradio");
+    expect(screen.getByText("loading")).toBeInTheDocument();
+  });
+
   test("resets after a pause from outside the app", async () => {
     const audio = renderRadio();
 

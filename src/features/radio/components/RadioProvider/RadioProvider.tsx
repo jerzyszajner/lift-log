@@ -18,6 +18,7 @@ type RadioProviderProps = { children: ReactNode };
 
 export function RadioProvider({ children }: RadioProviderProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
+  const hasPlayedRef = useRef(false);
   const [status, setStatus] = useState<RadioStatus>("idle");
 
   useEffect(() => {
@@ -32,7 +33,7 @@ export function RadioProvider({ children }: RadioProviderProps) {
 
   useEffect(() => {
     const audio = audioRef.current;
-    if (status !== "loading" || !audio) {
+    if (status !== "loading" || hasPlayedRef.current || !audio) {
       return;
     }
 
@@ -50,6 +51,7 @@ export function RadioProvider({ children }: RadioProviderProps) {
       return;
     }
 
+    hasPlayedRef.current = false;
     audio.src = STREAM_URL;
     setStatus("loading");
     audio.play().catch((err: unknown) => {
@@ -91,6 +93,11 @@ export function RadioProvider({ children }: RadioProviderProps) {
     };
   }, [play, stop]);
 
+  function handlePlaying() {
+    hasPlayedRef.current = true;
+    setStatus("playing");
+  }
+
   function handleError() {
     const audio = audioRef.current;
     if (!audio?.getAttribute("src")) {
@@ -117,7 +124,7 @@ export function RadioProvider({ children }: RadioProviderProps) {
       <audio
         ref={audioRef}
         preload="none"
-        onPlaying={() => setStatus("playing")}
+        onPlaying={handlePlaying}
         onWaiting={() => setStatus("loading")}
         onError={handleError}
         onPause={handleOutsideStop}
