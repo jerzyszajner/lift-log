@@ -71,30 +71,8 @@
   padding-left: var(--tap-size);
 }
 
-.iconButton {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: var(--tap-size);
-  height: var(--tap-size);
-  color: var(--color-text-secondary);
-  background: transparent;
-  border: 0;
-  border-radius: var(--radius-md);
-  transition: background 0.15s;
-}
-
-.iconButton:active {
-  background: var(--color-pressed);
-}
-
 @media (hover: hover) {
   .toggle:hover:not(:active) {
-    background: var(--color-hover);
-  }
-
-  .iconButton:hover:not(:active) {
     background: var(--color-hover);
   }
 }
