@@ -3,6 +3,7 @@ import { useId } from "react";
 import { getNextWeight } from "@/utils/getNextWeight";
 import { parseDigits } from "@/utils/parseDigits";
 import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
+import { IconButton } from "@/components/IconButton/IconButton";
 import styles from "./SetRow.module.css";
 
 type SetRowProps = {
@@ -58,14 +59,14 @@ export function SetRow({
         ) : (
           <>
             <div className={styles.stepper}>
-              <button
-                className={styles.button}
-                type="button"
+              <IconButton
+                size="fill"
+                radius="none"
                 aria-label="Decrease weight"
                 onClick={() => onWeightChange(getNextWeight(weight, "down"))}
               >
                 <Minus />
-              </button>
+              </IconButton>
               <input
                 className={styles.input}
                 type="text"
@@ -77,24 +78,24 @@ export function SetRow({
                 onFocus={(e) => e.target.select()}
                 onChange={(e) => onWeightChange(parseDigits(e.target.value))}
               />
-              <button
-                className={styles.button}
-                type="button"
+              <IconButton
+                size="fill"
+                radius="none"
                 aria-label="Increase weight"
                 onClick={() => onWeightChange(getNextWeight(weight, "up"))}
               >
                 <Plus />
-              </button>
+              </IconButton>
             </div>
             <div className={styles.stepper}>
-              <button
-                className={styles.button}
-                type="button"
+              <IconButton
+                size="fill"
+                radius="none"
                 aria-label="Decrease reps"
                 onClick={() => onRepsChange(Math.max(1, reps - 1))}
               >
                 <Minus />
-              </button>
+              </IconButton>
               <input
                 className={styles.input}
                 type="text"
@@ -106,14 +107,14 @@ export function SetRow({
                 onFocus={(e) => e.target.select()}
                 onChange={(e) => onRepsChange(parseDigits(e.target.value))}
               />
-              <button
-                className={styles.button}
-                type="button"
+              <IconButton
+                size="fill"
+                radius="none"
                 aria-label="Increase reps"
                 onClick={() => onRepsChange(reps + 1)}
               >
                 <Plus />
-              </button>
+              </IconButton>
             </div>
           </>
         )}
@@ -127,14 +128,11 @@ export function SetRow({
           />
         )}
         {onRemove && (
-          <button
-            className={styles.remove}
-            type="button"
-            aria-label="Remove set"
-            onClick={onRemove}
-          >
-            <X />
-          </button>
+          <div className={styles.remove}>
+            <IconButton aria-label="Remove set" onClick={onRemove}>
+              <X />
+            </IconButton>
+          </div>
         )}
       </div>
       {error && (
