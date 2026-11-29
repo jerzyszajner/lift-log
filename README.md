@@ -71,3 +71,7 @@ If I started again, I would test more complex apps of this kind first and spend 
 - There is no password reset and no email verification.
 - Sign up says when an email is already registered, so it is possible to check if an account exists. Accepted for a personal app.
 - Deleting an account removes all data in one batch, which Firestore limits to 500 documents (about three years of training three times a week).
+
+## License
+
+MIT
