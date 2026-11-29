@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { Pencil, Play, Plus } from "lucide-react";
+import { CalendarPlus, Pencil, Play, Plus } from "lucide-react";
 import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
 import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
 import { ScreenHeader } from "@/components/ScreenHeader/ScreenHeader";
@@ -21,11 +21,29 @@ export function DaysPage() {
   return (
     <div className={styles.page}>
       <ScreenHeader title="Workout days">
-        <Link className={styles.addLink} to="/days/new">
-          <Plus size={18} />
-          Add day
-        </Link>
+        {days.length > 0 && (
+          <Link className={styles.addLink} to="/days/new">
+            <Plus size={18} />
+            Add day
+          </Link>
+        )}
       </ScreenHeader>
+      {days.length === 0 && (
+        <div className={styles.empty}>
+          <div className={styles.emptyIcon}>
+            <CalendarPlus size={28} />
+          </div>
+          <h2 className={styles.emptyTitle}>Plan your first workout day</h2>
+          <p>
+            Group exercises into a day, like Push or Legs, then tick off sets
+            while you train.
+          </p>
+          <ButtonLink to="/days/new">
+            <Plus size={18} />
+            Add day
+          </ButtonLink>
+        </div>
+      )}
       <ul className={styles.list}>
         {days.map((day) => (
           <li key={day.id} className={styles.item}>
