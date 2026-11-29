@@ -1,0 +1,5 @@
+.banner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: var(--spacing-5) var(--spacing-5) 0;
+}
