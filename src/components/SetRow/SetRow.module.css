@@ -26,6 +26,11 @@
   gap: var(--spacing-3);
 }
 
+.remove {
+  display: flex;
+  justify-content: center;
+}
+
 .stepper {
   display: grid;
   grid-template-columns: var(--stepper-button) 1fr var(--stepper-button);
@@ -107,44 +112,8 @@
   border-right: 1px solid var(--color-border);
 }
 
-.button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-text);
-  background: transparent;
-  border: none;
-  transition: background 0.15s;
-}
-
-.button:active {
-  background: var(--color-pressed);
-}
-
-.button:focus-visible {
-  outline-offset: -4px;
-  border-radius: var(--radius-md);
-}
-
 .input:focus-visible {
   outline-offset: -2px;
-}
-
-.remove {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--control-height);
-  height: var(--control-height);
-  color: var(--color-text-muted);
-  background: transparent;
-  border: none;
-  border-radius: var(--radius-md);
-  transition: background 0.15s;
-}
-
-.remove:active {
-  background: var(--color-pressed);
 }
 
 @media (hover: hover) {
@@ -154,11 +123,6 @@
 
   .checkbox:checked:hover:not(:active) {
     background: var(--color-success-hover);
-  }
-
-  .button:hover:not(:active),
-  .remove:hover:not(:active) {
-    background: var(--color-hover);
   }
 }
 
