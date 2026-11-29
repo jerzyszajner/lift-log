@@ -1,0 +1,47 @@
+.button {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  background: transparent;
+  border: 0;
+  transition: background 0.15s;
+}
+
+.default {
+  width: var(--tap-size);
+  height: var(--tap-size);
+}
+
+.fill {
+  align-self: stretch;
+  justify-self: stretch;
+}
+
+.fill:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--radius-md);
+}
+
+.md {
+  border-radius: var(--radius-md);
+}
+
+.sm {
+  border-radius: var(--radius-sm);
+}
+
+.none {
+  border-radius: 0;
+}
+
+.button:not(:disabled):active {
+  background: var(--color-pressed);
+}
+
+@media (hover: hover) {
+  .button:not(:disabled):hover:not(:active) {
+    background: var(--color-hover);
+  }
+}
