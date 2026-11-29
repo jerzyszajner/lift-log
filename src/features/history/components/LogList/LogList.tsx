@@ -1,5 +1,6 @@
 import { Link } from "react-router";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Clock } from "lucide-react";
+import { EmptyState } from "@/components/EmptyState/EmptyState";
 import { formatSets } from "@/features/workout/utils/formatSets";
 import { countSets } from "@/features/history/utils/countSets";
 import { formatLogDate } from "@/features/history/utils/formatLogDate";
@@ -12,7 +13,13 @@ type LogListProps = {
 
 export function LogList({ logs }: LogListProps) {
   if (logs.length === 0) {
-    return <p className={styles.empty}>No workouts yet.</p>;
+    return (
+      <EmptyState
+        icon={<Clock size={28} />}
+        title="No workouts yet"
+        description="Finish a workout and it will show up here."
+      />
+    );
   }
 
   return (

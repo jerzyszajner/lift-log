@@ -44,6 +44,6 @@ describe("LogList", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText("No workouts yet.")).toBeTruthy();
+    expect(screen.getByText("No workouts yet")).toBeTruthy();
   });
 });
