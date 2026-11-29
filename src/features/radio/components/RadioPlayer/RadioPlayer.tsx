@@ -4,7 +4,7 @@ import { IconButton } from "@/components/IconButton/IconButton";
 import { useRadio } from "@/features/radio/hooks/useRadio";
 
 const STATUS_TEXT = {
-  idle: "Off",
+  idle: "Tap to listen",
   loading: "Loading...",
   playing: "Playing live",
 };
