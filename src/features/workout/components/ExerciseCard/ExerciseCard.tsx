@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/Button/Button";
 import { Field } from "@/components/Field/Field";
+import { IconButton } from "@/components/IconButton/IconButton";
 import { Input } from "@/components/Input/Input";
 import { SetRow } from "@/components/SetRow/SetRow";
 import { SetRowLabels } from "@/components/SetRowLabels/SetRowLabels";
@@ -98,16 +99,14 @@ export function ExerciseCard({
             </button>
           </h2>
         )}
-        <button
-          className={styles.iconButton}
-          type="button"
+        <IconButton
           aria-label={`Edit exercise ${number}`}
           aria-pressed={isEditing}
           disabled={isEditing && !canClose}
           onClick={onEdit}
         >
           {isEditing ? <Check /> : <Pencil />}
-        </button>
+        </IconButton>
       </div>
       {isOpen && (
         <>
