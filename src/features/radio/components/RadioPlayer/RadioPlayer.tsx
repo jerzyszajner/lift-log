@@ -2,6 +2,7 @@ import { LoaderCircle, Play, Radio, Square } from "lucide-react";
 import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
 import { IconButton } from "@/components/IconButton/IconButton";
 import { useRadio } from "@/features/radio/hooks/useRadio";
+import styles from "./RadioPlayer.module.css";
 
 const STATUS_TEXT = {
   idle: "Tap to listen",
@@ -10,16 +11,15 @@ const STATUS_TEXT = {
 };
 
 const BUTTON_ICONS = {
-  idle: Play,
-  loading: LoaderCircle,
-  playing: Square,
-  error: Play,
+  idle: <Play size={20} fill="currentColor" />,
+  loading: <LoaderCircle size={20} className={styles.spinner} />,
+  playing: <Square size={16} fill="currentColor" />,
+  error: <Play size={20} fill="currentColor" />,
 };
 
 export function RadioPlayer() {
   const { status, play, stop } = useRadio();
   const isOn = status === "loading" || status === "playing";
-  const ButtonIcon = BUTTON_ICONS[status];
 
   function handleToggle() {
     if (isOn) {
@@ -30,21 +30,24 @@ export function RadioPlayer() {
   }
 
   return (
-    <section>
-      <Radio />
-      <div>
-        <p>Ibiza Global Radio</p>
+    <section className={styles.bar}>
+      <Radio
+        size={22}
+        className={status === "playing" ? styles.iconOn : styles.icon}
+      />
+      <div className={styles.text}>
+        <p className={styles.station}>Ibiza Global Radio</p>
         {status === "error" ? (
           <ErrorMessage>Can't connect. Try again.</ErrorMessage>
         ) : (
-          <p>{STATUS_TEXT[status]}</p>
+          <p className={styles.status}>{STATUS_TEXT[status]}</p>
         )}
       </div>
       <IconButton
         aria-label={isOn ? "Stop radio" : "Play radio"}
         onClick={handleToggle}
       >
-        <ButtonIcon />
+        {BUTTON_ICONS[status]}
       </IconButton>
     </section>
   );
