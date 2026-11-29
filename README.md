@@ -19,10 +19,11 @@ Strength training tracker. Plan your training days (exercises, sets with reps an
 - Run a workout: mark sets as done, adjust reps and kg
 - Unsaved workout is kept as a draft on the device
 - History of finished workouts
+- Live radio for the workout: it keeps playing across screens until you stop it
 
 ## Tech stack
 
-Vite, React, TypeScript, Firebase (Auth and Firestore), react-hook-form with zod, CSS Modules, Vitest and Testing Library (122 tests for the logic and key components). Deployed on Netlify.
+Vite, React, TypeScript, Firebase (Auth and Firestore), react-hook-form with zod, CSS Modules, Vitest and Testing Library (128 tests for the logic and key components). Deployed on Netlify.
 
 ## Run locally
 
@@ -49,7 +50,8 @@ lift-log/
 │   │   │   └── utils/
 │   │   ├── days/         # the training plan (same folders, no context/)
 │   │   ├── workout/      # workout screen, saving a log, draft in localStorage
-│   │   └── history/      # finished workouts
+│   │   ├── history/      # finished workouts
+│   │   └── radio/        # live radio player, shared by all signed-in screens
 │   ├── hooks/            # useCollection, a generic Firestore listener hook
 │   ├── pages/            # thin pages that only compose components
 │   ├── routes/           # AppRoutes
@@ -89,3 +91,7 @@ If I started again, I would test more complex apps of this kind first and spend 
 ## License
 
 MIT
+
+## Credits
+
+The workout radio plays the public live stream of [Ibiza Global Radio](https://ibizaglobalradio.com). All rights to the stream belong to the station.
