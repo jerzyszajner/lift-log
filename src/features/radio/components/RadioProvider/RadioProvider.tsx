@@ -80,6 +80,14 @@ export function RadioProvider({ children }: RadioProviderProps) {
     setStatus("error");
   }
 
+  function handleOutsideStop() {
+    if (!audioRef.current?.getAttribute("src")) {
+      return;
+    }
+
+    stop();
+  }
+
   return (
     <RadioContext.Provider value={{ status, play, stop }}>
       {children}
@@ -89,6 +97,8 @@ export function RadioProvider({ children }: RadioProviderProps) {
         onPlaying={() => setStatus("playing")}
         onWaiting={() => setStatus("loading")}
         onError={handleError}
+        onPause={handleOutsideStop}
+        onEnded={handleOutsideStop}
       />
     </RadioContext.Provider>
   );

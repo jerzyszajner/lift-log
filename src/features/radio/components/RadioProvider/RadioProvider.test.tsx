@@ -83,6 +83,17 @@ describe("RadioProvider", () => {
     expect(screen.getByText("error")).toBeInTheDocument();
   });
 
+  test("resets after a pause from outside the app", async () => {
+    const audio = renderRadio();
+
+    await userEvent.click(screen.getByRole("button", { name: "Play" }));
+    fireEvent.playing(audio);
+    fireEvent.pause(audio);
+
+    expect(audio.getAttribute("src")).toBeNull();
+    expect(screen.getByText("idle")).toBeInTheDocument();
+  });
+
   test("ignores an error after stop", async () => {
     const audio = renderRadio();
 
