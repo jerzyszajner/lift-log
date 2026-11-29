@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { CalendarPlus, Pencil, Play, Plus } from "lucide-react";
 import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
+import { EmptyState } from "@/components/EmptyState/EmptyState";
 import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
 import { ScreenHeader } from "@/components/ScreenHeader/ScreenHeader";
 import { useDays } from "@/features/days/hooks/useDays";
@@ -29,20 +30,16 @@ export function DaysPage() {
         )}
       </ScreenHeader>
       {days.length === 0 && (
-        <div className={styles.empty}>
-          <div className={styles.emptyIcon}>
-            <CalendarPlus size={28} />
-          </div>
-          <h2 className={styles.emptyTitle}>Plan your first workout day</h2>
-          <p>
-            Group exercises into a day, like Push or Legs, then tick off sets
-            while you train.
-          </p>
+        <EmptyState
+          icon={<CalendarPlus size={28} />}
+          title="Plan your first workout day"
+          description="Group exercises into a day, like Push or Legs, then tick off sets while you train."
+        >
           <ButtonLink to="/days/new">
             <Plus size={18} />
             Add day
           </ButtonLink>
-        </div>
+        </EmptyState>
       )}
       <ul className={styles.list}>
         {days.map((day) => (
