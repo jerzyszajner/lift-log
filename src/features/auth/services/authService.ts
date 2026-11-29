@@ -1,10 +1,14 @@
 import {
+  EmailAuthProvider,
   createUserWithEmailAndPassword,
+  deleteUser,
   onAuthStateChanged,
+  reauthenticateWithCredential,
   signInWithEmailAndPassword,
   signOut,
 } from "firebase/auth";
-import { auth } from "@/services/firebase";
+import { collection, getDocs, writeBatch } from "firebase/firestore";
+import { auth, db } from "@/services/firebase";
 import type { User } from "firebase/auth";
 
 export function subscribeToAuthChanges(callback: (user: User | null) => void) {
@@ -21,4 +25,24 @@ export function signUp(email: string, password: string) {
 
 export function logOut() {
   return signOut(auth);
+}
+
+export async function deleteAccount(password: string) {
+  const user = auth.currentUser;
+  if (!user || !user.email) {
+    throw new Error("No signed in user with an email");
+  }
+
+  const credential = EmailAuthProvider.credential(user.email, password);
+  await reauthenticateWithCredential(user, credential);
+
+  const days = await getDocs(collection(db, "users", user.uid, "days"));
+  const logs = await getDocs(collection(db, "users", user.uid, "logs"));
+  const batch = writeBatch(db);
+  for (const snapshot of [...days.docs, ...logs.docs]) {
+    batch.delete(snapshot.ref);
+  }
+  await batch.commit();
+
+  await deleteUser(user);
 }
