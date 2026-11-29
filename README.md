@@ -36,21 +36,35 @@ Other commands: `npm test -- --run`, `npm run lint`, `npm run build`. Security r
 ## Project structure
 
 ```
-src/
-  components/   shared UI (Button, Field, SetRow, Layout, ...)
-  features/     one folder per feature, each with its own
-    auth/         components, hooks, services, schemas and utils
-    days/         the training plan
-    workout/      the workout screen and saving a log
-    history/      finished workouts
-  pages/        thin pages that only compose components
-  routes/       router setup
-  services/     Firebase setup
-  hooks/        generic hooks (useCollection)
-  utils/        generic pure helpers
+lift-log/
+├── src/
+│   ├── components/       # shared UI: Button, Field, SetRow, Layout, Navbar, ...
+│   ├── features/         # one folder per feature
+│   │   ├── auth/         # login, sign up, delete account
+│   │   │   ├── components/
+│   │   │   ├── context/
+│   │   │   ├── hooks/
+│   │   │   ├── schemas/  # zod schemas, types come from them
+│   │   │   ├── services/ # Firebase Auth calls
+│   │   │   └── utils/
+│   │   ├── days/         # the training plan (same folders, no context/)
+│   │   ├── workout/      # workout screen, saving a log, draft in localStorage
+│   │   └── history/      # finished workouts
+│   ├── hooks/            # useCollection, a generic Firestore listener hook
+│   ├── pages/            # thin pages that only compose components
+│   ├── routes/           # AppRoutes
+│   ├── services/         # Firebase setup
+│   ├── utils/            # generic pure helpers, each with a test
+│   ├── App.tsx
+│   └── main.tsx
+├── docs/screenshots/     # images for this README
+├── public/               # favicon, Netlify redirects
+├── firestore.rules       # security rules, the source of truth
+├── .env.example          # names of the Firebase config variables
+└── CLAUDE.md             # instructions for the AI assistant
 ```
 
-Firebase calls live only in `services/`. Components and hooks never import `firebase/firestore`.
+Every component has its own folder with its styles and its test, when it has one. Firebase calls live only in `services/`. Components and hooks never import `firebase/firestore`.
 
 ## Why I built it
 
