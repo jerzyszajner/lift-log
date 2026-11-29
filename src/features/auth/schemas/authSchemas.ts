@@ -19,3 +19,7 @@ export const signUpSchema = z.object({
 });
 
 export type SignUpFormValues = z.infer<typeof signUpSchema>;
+
+export const deleteAccountSchema = loginSchema.pick({ password: true });
+
+export type DeleteAccountFormValues = z.infer<typeof deleteAccountSchema>;
