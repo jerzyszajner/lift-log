@@ -4,12 +4,14 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { updateExercises } from "@/features/days/services/daysService";
+import { useRadio } from "@/features/radio/hooks/useRadio";
 import { finishWorkout } from "@/features/workout/services/workoutService";
 import { WorkoutSession } from "./WorkoutSession";
 import type { User } from "firebase/auth";
 import type { Day } from "@/features/days/schemas/daysSchemas";
 
 vi.mock("@/features/auth/hooks/useAuth");
+vi.mock("@/features/radio/hooks/useRadio");
 vi.mock("@/features/days/services/daysService", () => ({
   updateExercises: vi.fn(),
 }));
@@ -67,6 +69,11 @@ describe("WorkoutSession", () => {
     vi.mocked(useAuth).mockReturnValue({
       user: { uid: "abc123" } as User,
       isLoading: false,
+    });
+    vi.mocked(useRadio).mockReturnValue({
+      status: "idle",
+      play: vi.fn(),
+      stop: vi.fn(),
     });
   });
 

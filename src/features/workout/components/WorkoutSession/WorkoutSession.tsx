@@ -28,6 +28,7 @@ import { getPlanExercises } from "@/features/workout/utils/getPlanExercises";
 import { hasExerciseErrors } from "@/features/workout/utils/hasExerciseErrors";
 import { ExerciseCard } from "@/features/workout/components/ExerciseCard/ExerciseCard";
 import { WorkoutProgress } from "@/features/workout/components/WorkoutProgress/WorkoutProgress";
+import { RadioPlayer } from "@/features/radio/components/RadioPlayer/RadioPlayer";
 import type { Day } from "@/features/days/schemas/daysSchemas";
 import type { WorkoutExercise } from "@/features/workout/schemas/workoutSchemas";
 import styles from "./WorkoutSession.module.css";
@@ -223,6 +224,7 @@ export function WorkoutSession({ day }: WorkoutSessionProps) {
           <p className={styles.date}>{formatShortDate(date)}</p>
         </ScreenHeader>
         <WorkoutProgress done={doneCount} total={allSets.length} />
+        <RadioPlayer />
       </div>
       <div className={styles.content}>
         {exercises.map((exercise, index) => (
