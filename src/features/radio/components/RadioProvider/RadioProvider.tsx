@@ -5,6 +5,7 @@ import type { RadioStatus } from "@/features/radio/context/RadioContext";
 
 const STREAM_URL =
   "https://listenssl.ibizaglobalradio.com:8024/ibizaglobalradio.mp3";
+const LOADING_TIMEOUT_MS = 10_000;
 
 function disconnect(audio: HTMLAudioElement) {
   audio.pause();
@@ -27,6 +28,20 @@ export function RadioProvider({ children }: RadioProviderProps) {
       }
     };
   }, []);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (status !== "loading" || !audio) {
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      disconnect(audio);
+      setStatus("error");
+    }, LOADING_TIMEOUT_MS);
+
+    return () => clearTimeout(timer);
+  }, [status]);
 
   function play() {
     const audio = audioRef.current;

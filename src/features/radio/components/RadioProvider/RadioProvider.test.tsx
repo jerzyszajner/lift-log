@@ -1,5 +1,11 @@
 import { useContext } from "react";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { RadioContext } from "@/features/radio/context/RadioContext";
@@ -40,6 +46,7 @@ describe("RadioProvider", () => {
   afterEach(() => {
     cleanup();
     vi.restoreAllMocks();
+    vi.useRealTimers();
   });
 
   test("sets the stream only after play", async () => {
@@ -60,6 +67,19 @@ describe("RadioProvider", () => {
     await userEvent.click(screen.getByRole("button", { name: "Play" }));
     fireEvent.error(audio);
 
+    expect(screen.getByText("error")).toBeInTheDocument();
+  });
+
+  test("shows an error when loading takes too long", () => {
+    vi.useFakeTimers();
+    const audio = renderRadio();
+
+    fireEvent.click(screen.getByRole("button", { name: "Play" }));
+    act(() => {
+      vi.advanceTimersByTime(10_000);
+    });
+
+    expect(audio.getAttribute("src")).toBeNull();
     expect(screen.getByText("error")).toBeInTheDocument();
   });
 
