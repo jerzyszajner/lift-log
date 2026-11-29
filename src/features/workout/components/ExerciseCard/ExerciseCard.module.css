@@ -41,7 +41,6 @@
 
 .toggle svg {
   justify-self: center;
-  color: var(--color-text-secondary);
 }
 
 .toggle:active {
