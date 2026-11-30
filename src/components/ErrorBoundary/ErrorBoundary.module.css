@@ -1,0 +1,8 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  max-width: var(--container-width);
+  min-height: var(--screen-height);
+  margin: 0 auto;
+  padding: var(--spacing-5);
+}

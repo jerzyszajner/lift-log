@@ -3,6 +3,7 @@ import { TriangleAlert } from "lucide-react";
 import { Button } from "@/components/Button/Button";
 import { EmptyState } from "@/components/EmptyState/EmptyState";
 import type { ReactNode } from "react";
+import styles from "./ErrorBoundary.module.css";
 
 type ErrorBoundaryProps = {
   children: ReactNode;
@@ -29,13 +30,15 @@ export class ErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <EmptyState
-          icon={<TriangleAlert />}
-          title="Something went wrong"
-          description="Reload the page and try again."
-        >
-          <Button onClick={this.handleReload}>Reload</Button>
-        </EmptyState>
+        <div className={styles.screen}>
+          <EmptyState
+            icon={<TriangleAlert />}
+            title="Something went wrong"
+            description="Reload the page and try again."
+          >
+            <Button onClick={this.handleReload}>Reload</Button>
+          </EmptyState>
+        </div>
       );
     }
 
