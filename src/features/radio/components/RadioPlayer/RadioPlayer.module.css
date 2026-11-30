@@ -24,7 +24,8 @@
 }
 
 .station,
-.status {
+.status,
+.statusError {
   overflow: hidden;
   font-size: var(--font-size-sm);
   white-space: nowrap;
@@ -37,6 +38,11 @@
 
 .status {
   color: var(--color-text-muted);
+}
+
+.statusError {
+  font-weight: 600;
+  color: var(--color-danger);
 }
 
 .spinner {

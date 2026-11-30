@@ -1,5 +1,4 @@
 import { LoaderCircle, Play, Radio, Square } from "lucide-react";
-import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
 import { IconButton } from "@/components/IconButton/IconButton";
 import { useRadio } from "@/features/radio/hooks/useRadio";
 import styles from "./RadioPlayer.module.css";
@@ -8,6 +7,7 @@ const STATUS_TEXT = {
   idle: "Tap to listen",
   loading: "Loading...",
   playing: "Playing live",
+  error: "Can't connect. Try again.",
 };
 
 const BUTTON_ICONS = {
@@ -44,13 +44,12 @@ export function RadioPlayer() {
       />
       <div className={styles.text}>
         <p className={styles.station}>{stationName}</p>
-        {status === "error" ? (
-          <ErrorMessage role="alert">Can't connect. Try again.</ErrorMessage>
-        ) : (
-          <p className={styles.status} aria-live="polite">
-            {STATUS_TEXT[status]}
-          </p>
-        )}
+        <p
+          className={status === "error" ? styles.statusError : styles.status}
+          aria-live="polite"
+        >
+          {STATUS_TEXT[status]}
+        </p>
       </div>
       <IconButton aria-label={BUTTON_LABELS[status]} onClick={handleToggle}>
         {BUTTON_ICONS[status]}
