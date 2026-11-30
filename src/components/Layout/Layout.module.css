@@ -1,4 +1,8 @@
 .layout {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
   max-width: var(--container-width);
   margin: 0 auto;
 }
@@ -6,6 +10,6 @@
 .main {
   display: flex;
   flex-direction: column;
-  min-height: var(--screen-height);
+  flex: 1;
   padding-bottom: var(--tabbar-height);
 }
