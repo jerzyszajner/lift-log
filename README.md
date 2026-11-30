@@ -19,11 +19,11 @@ Strength training tracker. Plan your training days (exercises, sets with reps an
 - Run a workout: mark sets as done, adjust reps and kg
 - Unsaved workout is kept as a draft on the device
 - History of finished workouts
-- Live radio for the workout: it keeps playing across screens until you stop it
+- Live radio for the workout: it keeps playing across screens until you stop it, and the phone lock screen can play and stop it (tested on iPhone)
 
 ## Tech stack
 
-Vite, React, TypeScript, Firebase (Auth and Firestore), react-hook-form with zod, CSS Modules, Vitest and Testing Library (128 tests for the logic and key components). Deployed on Netlify.
+Vite, React, TypeScript, Firebase (Auth and Firestore), react-hook-form with zod, CSS Modules, Vitest and Testing Library (tests for the logic and key components). Deployed on Netlify.
 
 ## Run locally
 
@@ -87,6 +87,7 @@ If I started again, I would test more complex apps of this kind first and spend 
 - There is no password reset and no email verification.
 - Sign up says when an email is already registered, so it is possible to check if an account exists. Accepted for a personal app.
 - Deleting an account removes all data in one batch, which Firestore limits to 500 documents (about three years of training three times a week).
+- The radio needs an internet connection and uses mobile data while it plays. It always joins the live broadcast, so after Stop or a pause on the lock screen it starts from what is on air now.
 
 ## License
 
