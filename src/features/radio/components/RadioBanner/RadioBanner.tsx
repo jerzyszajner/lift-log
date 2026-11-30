@@ -8,7 +8,7 @@ export function RadioBanner() {
   const { status } = useRadio();
   const isWorkout = useMatch("/workout/:dayId");
   const [wasShown, setWasShown] = useState(false);
-  const isOn = status !== "idle";
+  const isOn = status === "loading" || status === "playing";
 
   if (isOn && !wasShown) {
     setWasShown(true);
