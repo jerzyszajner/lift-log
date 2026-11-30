@@ -110,6 +110,16 @@ export function RadioProvider({ children }: RadioProviderProps) {
     setStatus("error");
   }
 
+  function handleEnded() {
+    const audio = audioRef.current;
+    if (!audio?.getAttribute("src")) {
+      return;
+    }
+
+    disconnect(audio);
+    setStatus("error");
+  }
+
   function handleOutsideStop() {
     if (!audioRef.current?.getAttribute("src")) {
       return;
@@ -130,7 +140,7 @@ export function RadioProvider({ children }: RadioProviderProps) {
         onWaiting={() => setStatus("loading")}
         onError={handleError}
         onPause={handleOutsideStop}
-        onEnded={handleOutsideStop}
+        onEnded={handleEnded}
       />
     </RadioContext.Provider>
   );

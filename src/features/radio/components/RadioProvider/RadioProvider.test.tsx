@@ -84,6 +84,18 @@ describe("RadioProvider", () => {
     expect(screen.getByText("error")).toBeInTheDocument();
   });
 
+  test("shows an error when the station ends the stream", async () => {
+    const audio = renderRadio();
+
+    await userEvent.click(screen.getByRole("button", { name: "Play" }));
+    fireEvent.playing(audio);
+    fireEvent.ended(audio);
+    fireEvent.pause(audio);
+
+    expect(audio.getAttribute("src")).toBeNull();
+    expect(screen.getByText("error")).toBeInTheDocument();
+  });
+
   test("shows an error when loading takes too long", () => {
     vi.useFakeTimers();
     const audio = renderRadio();
