@@ -99,6 +99,10 @@ export function RadioProvider({ children }: RadioProviderProps) {
     setStatus("playing");
   }
 
+  function handleWaiting() {
+    setStatus("loading");
+  }
+
   function handleError() {
     const audio = audioRef.current;
     if (!audio?.getAttribute("src")) {
@@ -137,7 +141,7 @@ export function RadioProvider({ children }: RadioProviderProps) {
         ref={audioRef}
         preload="none"
         onPlaying={handlePlaying}
-        onWaiting={() => setStatus("loading")}
+        onWaiting={handleWaiting}
         onError={handleError}
         onPause={handleOutsideStop}
         onEnded={handleEnded}
