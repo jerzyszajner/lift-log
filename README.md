@@ -7,8 +7,8 @@ Strength training tracker. Plan your training days (exercises, sets with reps an
 ## Screenshots
 
 <p>
-  <img src="docs/screenshots/days.png" alt="Workout days list" width="30%">
-  <img src="docs/screenshots/workout.png" alt="Workout screen with a set marked as done" width="30%">
+  <img src="docs/screenshots/days.png" alt="Workout days list with the radio playing" width="30%">
+  <img src="docs/screenshots/workout.png" alt="Workout screen with the radio playing and a set marked as done" width="30%">
   <img src="docs/screenshots/history.png" alt="History of finished workouts" width="30%">
 </p>
 
