@@ -23,7 +23,7 @@ Data fetching: Firestore `onSnapshot` is called only in `services/`, in one `sub
 
 ## Code style
 
-- Components are `function` declarations, not arrows. No `import React`.
+- Components are `function` declarations, not arrows. No `import React`. One exception: `ErrorBoundary` is a class, because React has no hook for it.
 - Named exports only, no `export default`.
 - Component and file share one name, PascalCase. Pages end with `Page` and live in their own folder (`pages/DaysPage/DaysPage.tsx`). JSX files are `.tsx`, the rest `.ts`.
 - Every component lives in its own folder with the same name (`Button/Button.tsx`), together with its `.module.css` and its test, when it has one. Hooks, services, schemas and utils are not components: they stay in their type folders, with the test next to the file.
