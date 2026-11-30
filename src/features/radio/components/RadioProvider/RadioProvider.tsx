@@ -59,6 +59,7 @@ export function RadioProvider({ children }: RadioProviderProps) {
         return;
       }
       console.error(err);
+      disconnect(audio);
       setStatus("error");
     });
   }, []);
@@ -105,6 +106,7 @@ export function RadioProvider({ children }: RadioProviderProps) {
     }
 
     console.error(audio.error);
+    disconnect(audio);
     setStatus("error");
   }
 

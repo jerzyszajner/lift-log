@@ -72,6 +72,18 @@ describe("RadioProvider", () => {
     expect(screen.getByText("error")).toBeInTheDocument();
   });
 
+  test("keeps the error when a pause follows it", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const audio = renderRadio();
+
+    await userEvent.click(screen.getByRole("button", { name: "Play" }));
+    fireEvent.error(audio);
+    fireEvent.pause(audio);
+
+    expect(audio.getAttribute("src")).toBeNull();
+    expect(screen.getByText("error")).toBeInTheDocument();
+  });
+
   test("shows an error when loading takes too long", () => {
     vi.useFakeTimers();
     const audio = renderRadio();
