@@ -23,9 +23,9 @@ export class ErrorBoundary extends Component<
     return { hasError: true };
   }
 
-  handleReload() {
+  handleReload = () => {
     window.location.reload();
-  }
+  };
 
   render() {
     if (this.state.hasError) {
